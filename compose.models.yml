@@ -1,0 +1,9 @@
+services:
+  worker:
+    build:
+      args:
+        VR_EXTRA: "--extra models"
+    environment:
+      VR_MODELS: /models
+    volumes:
+      - ./.models:/models:ro

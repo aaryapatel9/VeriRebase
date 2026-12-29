@@ -2,6 +2,7 @@ from celery import Celery
 from sqlalchemy import select
 
 from apps.api.db import broker, engine
+from apps.worker.answers import process_answer
 from migrations.schema_001 import jobs, versions
 from packages.core.diff import ChangeDetector, compare
 
@@ -49,5 +50,6 @@ def process(db, detector: ChangeDetector = compare, *, job_id=None):
 @app.task(name="drain")
 def drain():
     for _ in range(20):
-        if not process(engine):
+        compared = process(engine)
+        if not process_answer(engine) and not compared:
             break
