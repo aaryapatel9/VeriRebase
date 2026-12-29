@@ -1,30 +1,7 @@
-import os
 from uuid import uuid4
 
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-
-from apps.api import main
 from apps.api.db import issue_key
 from apps.worker.tasks import process
-from migrations.schema_001 import metadata
-
-
-@pytest.fixture
-def api(tmp_path, monkeypatch):
-    engine = create_engine(
-        os.getenv("TEST_DATABASE_URL", f"sqlite:///{tmp_path}/test.db")
-    )
-    if engine.dialect.name == "sqlite":
-        metadata.create_all(engine)
-    monkeypatch.setattr(main, "engine", engine)
-    project = str(uuid4())
-    key = issue_key(engine, project)
-    with TestClient(main.app, headers={"Authorization": "Bearer " + key}) as c:
-        yield c, engine, project
-    engine.dispose()
-
 
 doc = {"title": "Refunds", "external_id": "policy", "content": "30 days\r\n"}
 route = "/v1/sources"
@@ -55,7 +32,7 @@ def test_history(api):
         assert last["revision"] == i
         assert c.post(url, json=payload, headers=h).json() == last
         assert c.post(url, json=payload).status_code == 409
-        assert process(e)
+        assert process(e, job_id=last["job_id"])
         job = c.get("/v1/jobs/" + last["job_id"]).json()
         assert job["state"] == "completed"
         assert job["result"]["kind"] == ("metadata" if i == 4 else "numeric")

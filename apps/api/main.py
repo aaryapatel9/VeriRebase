@@ -14,6 +14,8 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from apps.api.db import broker, digest, engine, uid
 from migrations.schema_001 import jobs, keys, projects, requests, sources, versions
+from migrations.schema_002 import analysis, chunks
+from packages.core.passages import split_version
 
 app = FastAPI(title="VeriRebase", version="0.1.0-dev")
 
@@ -129,9 +131,7 @@ def find(conn, table, project, identifier):
     return row
 
 
-def submit(
-    request: Request, body: Register | Revision, key: str | None, source_id=None
-):
+def write(request, body, key, operation):
     with engine.begin() as conn:
         project = authorize(conn, request, "write")
         # Serialize project mutations, including concurrent idempotent retries.
@@ -156,6 +156,14 @@ def submit(
                 )
             return response
 
+        return remember(operation(conn, project, fingerprint))
+
+
+def submit(
+    request: Request, body: Register | Revision, key: str | None, source_id=None
+):
+    def insert(conn, project, fingerprint):
+        nonlocal source_id
         version = uid()
         normalized = unicodedata.normalize(
             "NFC", body.content.replace("\r\n", "\n").replace("\r", "\n")
@@ -194,14 +202,12 @@ def submit(
             if prior["effective_from"] and not prior["effective_from"].tzinfo:
                 prior["effective_from"] = prior["effective_from"].replace(tzinfo=UTC)
             if all(prior[k] == v for k, v in values.items()):
-                return remember(
-                    {
-                        "source_id": source_id,
-                        "version_id": old,
-                        "revision": current["revision"],
-                        "status": "unchanged",
-                    }
-                )
+                return {
+                    "source_id": source_id,
+                    "version_id": old,
+                    "revision": current["revision"],
+                    "status": "unchanged",
+                }
             revision = current["revision"] + 1
             changed = conn.execute(
                 sources.update()
@@ -230,6 +236,19 @@ def submit(
             "revision": revision,
             "status": "registered" if not job else "queued",
         }
+        conn.execute(
+            chunks.insert(),
+            list(
+                split_version(
+                    {
+                        "id": version,
+                        "project_id": project,
+                        "source_id": source_id,
+                        **values,
+                    }
+                )
+            ),
+        )
         if job:
             conn.execute(
                 jobs.insert().values(
@@ -242,7 +261,9 @@ def submit(
                 )
             )
             result["job_id"] = job
-        return remember(result)
+        return result
+
+    return write(request, body, key, insert)
 
 
 @app.post("/v1/sources", status_code=201)
@@ -272,7 +293,7 @@ def page(conn, query, column, cursor, limit):
         for r in conn.execute(query.order_by(column.desc()).limit(limit + 1)).mappings()
     ]
     for row in rows:
-        for field in ("created_at", "effective_from"):
+        for field in ("created_at", "effective_from", "delivered_at"):
             if row.get(field) and not row[field].tzinfo:
                 row[field] = row[field].replace(tzinfo=UTC)
     return {
@@ -314,4 +335,19 @@ def history(
 @app.get("/v1/jobs/{job_id}")
 def status(request: Request, job_id: UUID):
     with engine.connect() as conn:
-        return dict(find(conn, jobs, authorize(conn, request), job_id))
+        project = authorize(conn, request)
+        answer_job = (
+            conn.execute(
+                select(analysis).where(
+                    analysis.c.project_id == project, analysis.c.id == str(job_id)
+                )
+            )
+            .mappings()
+            .first()
+        )
+        return dict(answer_job or find(conn, jobs, project, job_id))
+
+
+from apps.api.answers import routes  # noqa: E402
+
+app.include_router(routes)

@@ -11,12 +11,13 @@ app.conf.beat_schedule = {
 }
 
 
-def process(db, detector: ChangeDetector = compare):
+def process(db, detector: ChangeDetector = compare, *, job_id=None):
     with db.begin() as conn:
+        pending = select(jobs).where(jobs.c.state == "queued")
+        if job_id:
+            pending = pending.where(jobs.c.id == job_id)
         row = conn.execute(
-            select(jobs)
-            .where(jobs.c.state == "queued")
-            .order_by(jobs.c.created_at)
+            pending.order_by(jobs.c.created_at)
             .limit(1)
             .with_for_update(skip_locked=True)
         ).first()

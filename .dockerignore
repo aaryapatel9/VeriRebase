@@ -6,3 +6,4 @@ apps/dashboard
 *.md
 **/__pycache__
 .*_cache
+.models
