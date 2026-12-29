@@ -1,5 +1,5 @@
 import "./style.css";
-export const metadata = { title: "Sources · VeriRebase" };
+export const metadata = { title: "VeriRebase · Evidence workspace" };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">

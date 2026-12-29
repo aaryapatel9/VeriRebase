@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, FormEvent } from "react";
+import Answers from "./answers";
 import {
   GitFork,
   Plus,
@@ -46,6 +47,7 @@ const logo = (
   </strong>
 );
 export default function Home() {
+  const [showAnswers, setShowAnswers] = useState(false);
   const [key, setKey] = useState(""),
     [list, setList] = useState<Source[]>([]),
     [source, select] = useState<Source>(),
@@ -182,198 +184,218 @@ export default function Home() {
     <>
       <header>
         {logo}
-        <span> / </span>Source library
+        <nav>
+          <button
+            aria-pressed={!showAnswers}
+            onClick={() => setShowAnswers(false)}
+          >
+            Sources
+          </button>
+          <button
+            aria-pressed={showAnswers}
+            onClick={() => setShowAnswers(true)}
+          >
+            Answers
+          </button>
+        </nav>
         <button className="plain" onClick={() => location.reload()}>
           <LogOut /> Disconnect
         </button>
       </header>
-      <main>
-        <div className="row">
-          <h1>Sources</h1>
-          <button
-            disabled={busy}
-            onClick={() => {
-              setMode("new");
-              setError("");
-            }}
-          >
-            <Plus /> Register source
-          </button>
-        </div>
-        {alert}
-        <section>
-          <aside>
-            <div className="row">
-              <b>
-                <Layers /> Documents · {list.length}
-              </b>
-              <button
-                className="plain"
-                aria-label="Refresh"
-                disabled={busy}
-                onClick={() => run(() => load(key, source?.id))}
-              >
-                <RefreshCw />
-              </button>
-            </div>
-            <label className="search">
-              <Search />
-              <input
-                aria-label="Search sources"
-                placeholder="Search sources"
-                value={search}
-                onChange={(e) => filter(e.target.value)}
-              />
-            </label>
-            {list
-              .filter((s) =>
-                (s.title + " " + s.external_id)
-                  .toLowerCase()
-                  .includes(search.toLowerCase()),
-              )
-              .map((s) => (
+      {showAnswers ? (
+        <Answers token={key} />
+      ) : (
+        <main>
+          <div className="row">
+            <h1>Sources</h1>
+            <button
+              disabled={busy}
+              onClick={() => {
+                setMode("new");
+                setError("");
+              }}
+            >
+              <Plus /> Register source
+            </button>
+          </div>
+          {alert}
+          <section>
+            <aside>
+              <div className="row">
+                <b>
+                  <Layers /> Documents · {list.length}
+                </b>
                 <button
+                  className="plain"
+                  aria-label="Refresh"
                   disabled={busy}
-                  className={
-                    s.id === source?.id && !mode ? "item selected" : "item"
-                  }
-                  key={s.id}
-                  onClick={() => run(() => load(key, s.id))}
+                  onClick={() => run(() => load(key, source?.id))}
                 >
-                  <FileText />
-                  <div>
-                    {s.title}
-                    <small>{s.external_id}</small>
-                  </div>
-                  <ChevronRight />
+                  <RefreshCw />
                 </button>
-              ))}
-          </aside>
-          <article>
-            {mode ? (
-              <form key={mode} onSubmit={submit}>
-                <h2>
-                  {mode === "new"
-                    ? "Register source"
-                    : "Revise " + source?.title}
-                </h2>
-                {mode === "new" && (
-                  <>
-                    <label>
-                      Title
-                      <input name="title" maxLength={200} required />
-                    </label>
-                    <label>
-                      External ID
-                      <input name="external_id" maxLength={200} required />
-                    </label>
-                  </>
-                )}
-                <label>
-                  Content
-                  <textarea
-                    name="content"
-                    maxLength={200000}
-                    required
-                    defaultValue={
-                      mode === "edit" ? versions[0].raw_content : ""
-                    }
-                  />
-                </label>
-                <label>
-                  Format
-                  <select
-                    name="content_type"
-                    defaultValue={
-                      mode === "edit" ? versions[0].content_type : "text/plain"
-                    }
-                  >
-                    <option>text/plain</option>
-                    <option>text/markdown</option>
-                  </select>
-                </label>
-                <label>
-                  Change intent
-                  <select name="change_intent">
-                    <option value="unknown">Unknown</option>
-                    <option value="prospective_update">
-                      Prospective update
-                    </option>
-                    <option value="retroactive_correction">
-                      Retroactive correction
-                    </option>
-                  </select>
-                </label>
-                <label>
-                  Effective from (local time, optional)
-                  <input type="datetime-local" name="effective_from" />
-                </label>
-                <div className="row">
-                  <button
-                    type="button"
-                    className="plain"
-                    onClick={() => setMode("")}
-                  >
-                    Cancel
-                  </button>
-                  <button disabled={busy}>
-                    Save {mode === "edit" ? "revision" : "source"}
-                  </button>
-                </div>
-              </form>
-            ) : source ? (
-              <>
-                <div className="row">
-                  <h2>{source.title}</h2>
-                  <button disabled={busy} onClick={() => setMode("edit")}>
-                    <Plus /> New revision
-                  </button>
-                </div>
-                <small>{source.external_id}</small>
-                {job && (
-                  <div className="diff">
-                    Comparison · {info?.result?.kind || info?.state || "queued"}
-                    {info?.result?.removed?.map((v, i) => (
-                      <del key={i}>{v}</del>
-                    ))}
-                    {info?.result?.added?.map((v, i) => (
-                      <ins key={i}>{v}</ins>
-                    ))}
-                  </div>
-                )}
-                <h3>
-                  <History /> Version history
-                </h3>
-                {versions.map((v, i) => (
-                  <details key={v.id} open={i === 0}>
-                    <summary>
-                      v{v.revision} {i === 0 && <em>Current</em>}{" "}
-                      <time>{date(v.created_at)}</time>
-                    </summary>
-                    <small>
-                      {v.change_intent.replaceAll("_", " ")} ·{" "}
-                      {v.effective_from
-                        ? "Effective " + date(v.effective_from)
-                        : "No effective date"}
-                    </small>
-                    <pre>{v.raw_content}</pre>
-                    <small>Version ID · {v.id}</small>
-                  </details>
-                ))}
-              </>
-            ) : (
-              <div className="empty">
-                <FileText size={38} />
-                <h2>Track your first document</h2>
-                <p>
-                  Register a text or Markdown source to start its version
-                  history.
-                </p>
               </div>
-            )}
-          </article>
-        </section>
-      </main>
+              <label className="search">
+                <Search />
+                <input
+                  aria-label="Search sources"
+                  placeholder="Search sources"
+                  value={search}
+                  onChange={(e) => filter(e.target.value)}
+                />
+              </label>
+              {list
+                .filter((s) =>
+                  (s.title + " " + s.external_id)
+                    .toLowerCase()
+                    .includes(search.toLowerCase()),
+                )
+                .map((s) => (
+                  <button
+                    disabled={busy}
+                    className={
+                      s.id === source?.id && !mode ? "item selected" : "item"
+                    }
+                    key={s.id}
+                    onClick={() => run(() => load(key, s.id))}
+                  >
+                    <FileText />
+                    <div>
+                      {s.title}
+                      <small>{s.external_id}</small>
+                    </div>
+                    <ChevronRight />
+                  </button>
+                ))}
+            </aside>
+            <article>
+              {mode ? (
+                <form key={mode} onSubmit={submit}>
+                  <h2>
+                    {mode === "new"
+                      ? "Register source"
+                      : "Revise " + source?.title}
+                  </h2>
+                  {mode === "new" && (
+                    <>
+                      <label>
+                        Title
+                        <input name="title" maxLength={200} required />
+                      </label>
+                      <label>
+                        External ID
+                        <input name="external_id" maxLength={200} required />
+                      </label>
+                    </>
+                  )}
+                  <label>
+                    Content
+                    <textarea
+                      name="content"
+                      maxLength={200000}
+                      required
+                      defaultValue={
+                        mode === "edit" ? versions[0].raw_content : ""
+                      }
+                    />
+                  </label>
+                  <label>
+                    Format
+                    <select
+                      name="content_type"
+                      defaultValue={
+                        mode === "edit"
+                          ? versions[0].content_type
+                          : "text/plain"
+                      }
+                    >
+                      <option>text/plain</option>
+                      <option>text/markdown</option>
+                    </select>
+                  </label>
+                  <label>
+                    Change intent
+                    <select name="change_intent">
+                      <option value="unknown">Unknown</option>
+                      <option value="prospective_update">
+                        Prospective update
+                      </option>
+                      <option value="retroactive_correction">
+                        Retroactive correction
+                      </option>
+                    </select>
+                  </label>
+                  <label>
+                    Effective from (local time, optional)
+                    <input type="datetime-local" name="effective_from" />
+                  </label>
+                  <div className="row">
+                    <button
+                      type="button"
+                      className="plain"
+                      onClick={() => setMode("")}
+                    >
+                      Cancel
+                    </button>
+                    <button disabled={busy}>
+                      Save {mode === "edit" ? "revision" : "source"}
+                    </button>
+                  </div>
+                </form>
+              ) : source ? (
+                <>
+                  <div className="row">
+                    <h2>{source.title}</h2>
+                    <button disabled={busy} onClick={() => setMode("edit")}>
+                      <Plus /> New revision
+                    </button>
+                  </div>
+                  <small>{source.external_id}</small>
+                  {job && (
+                    <div className="diff">
+                      Comparison ·{" "}
+                      {info?.result?.kind || info?.state || "queued"}
+                      {info?.result?.removed?.map((v, i) => (
+                        <del key={i}>{v}</del>
+                      ))}
+                      {info?.result?.added?.map((v, i) => (
+                        <ins key={i}>{v}</ins>
+                      ))}
+                    </div>
+                  )}
+                  <h3>
+                    <History /> Version history
+                  </h3>
+                  {versions.map((v, i) => (
+                    <details key={v.id} open={i === 0}>
+                      <summary>
+                        v{v.revision} {i === 0 && <em>Current</em>}{" "}
+                        <time>{date(v.created_at)}</time>
+                      </summary>
+                      <small>
+                        {v.change_intent.replaceAll("_", " ")} ·{" "}
+                        {v.effective_from
+                          ? "Effective " + date(v.effective_from)
+                          : "No effective date"}
+                      </small>
+                      <pre>{v.raw_content}</pre>
+                      <small>Version ID · {v.id}</small>
+                    </details>
+                  ))}
+                </>
+              ) : (
+                <div className="empty">
+                  <FileText size={38} />
+                  <h2>Track your first document</h2>
+                  <p>
+                    Register a text or Markdown source to start its version
+                    history.
+                  </p>
+                </div>
+              )}
+            </article>
+          </section>
+        </main>
+      )}
     </>
   );
 }
