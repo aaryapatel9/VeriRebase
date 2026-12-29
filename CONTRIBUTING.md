@@ -1,6 +1,20 @@
 # Contributing
 
-Branch from main and open a focused pull request with tests and any migration notes. Use fictional data. Keep review respectful, specific and free of personal attacks. Document provenance before proposing datasets or model weights.
+## First change
+
+Search [open issues](https://github.com/aaryapatel9/VeriRebase/issues) and pull requests before starting. Describe the behavior you plan to change on the issue so others can coordinate with you. For a small first patch, reduce a surprising document comparison to a fictional pair of passages. Explain which change you would expect and why. Keep the regression test separate from benchmark evaluation data.
+
+Fork the repository, clone your fork and enter the checkout. A focused Python test run needs no Docker containers, model downloads or credentials.
+
+```sh
+git switch -c fix/passage-regression
+uv sync --frozen --python 3.12
+uv run --frozen pytest -q tests/test_diff.py
+```
+
+## Before opening a PR
+
+Branch from main and open a focused draft pull request with tests and any migration notes. Mark it ready when the change is complete. Maintainers can squash and merge after review and passing checks. Use fictional data. Keep review respectful, specific and free of personal attacks. Document provenance before proposing datasets or model weights.
 
 Use Python 3.12, uv and Node 24. Run these from the repository root.
 

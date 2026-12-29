@@ -1,0 +1,30 @@
+name: Report a bug
+description: Share a minimal reproduction using fictional documents
+body:
+  - type: markdown
+    attributes:
+      value: "Remove API keys, private documents and recipient identifiers. See [SECURITY.md](https://github.com/aaryapatel9/VeriRebase/blob/main/SECURITY.md) for sensitive reports."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options: [API, SDK, Dashboard, Change detection, Evidence mapping, Setup, Other]
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Commit, operating system and model mode
+      placeholder: "e.g. d65c959, Windows Docker Desktop, offline"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps and fictional input
+      description: For comparison errors, include both source revisions and any relevant metadata.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

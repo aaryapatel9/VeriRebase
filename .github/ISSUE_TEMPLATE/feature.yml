@@ -1,0 +1,15 @@
+name: Propose a feature
+description: Describe an integration need or a missing workflow
+body:
+  - type: textarea
+    attributes:
+      label: What are you trying to do?
+      description: Include the current limitation and any workaround.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How would you verify the change?
+      description: Include a fictional example and the expected result.
+    validations:
+      required: true
