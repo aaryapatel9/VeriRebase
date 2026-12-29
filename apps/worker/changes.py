@@ -166,19 +166,26 @@ def publish(db, event, legacy, summary, rows):
                     for n, row in enumerate(rows)
                 ],
             )
-        if not event["backfill"] or status == "completed":
-            conn.execute(
-                jobs.update()
-                .where(jobs.c.project_id == project, jobs.c.id == identifier)
-                .values(
-                    state=status,
-                    result={
-                        **legacy,
-                        "change_event_id": identifier,
-                        "comparison": summary,
-                    },
-                )
+        target = jobs.update().where(
+            jobs.c.project_id == project, jobs.c.id == identifier
+        )
+        if event["backfill"] and status == "failed":
+            target = target.where(jobs.c.state != "completed")
+        conn.execute(
+            target.values(
+                state=status,
+                result={
+                    **legacy,
+                    **(
+                        {"error_code": summary["error_code"]}
+                        if status == "failed"
+                        else {}
+                    ),
+                    "change_event_id": identifier,
+                    "comparison": summary,
+                },
             )
+        )
 
 
 def process(db, detector: ChangeDetector = compare, *, job_id=None):

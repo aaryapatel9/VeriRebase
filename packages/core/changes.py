@@ -159,7 +159,7 @@ def classify(old, new, signals, settings, model, advisor, budget, limits):
 
 def compare_passages(
     before, after, *, metadata=None, model=None, advisor=None, settings=None
-):
+) -> dict:
     config = settings or Settings()
     rows = []
     limits: set[str] = set()

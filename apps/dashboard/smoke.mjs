@@ -21,7 +21,18 @@ try {
   await click("New revision");
   await page.getByLabel("Content").fill("Within 15 days.");
   await click("Save revision");
-  await page.getByText("Comparison · numeric").waitFor();
+  await page.getByText("Changed number.").waitFor({ timeout: 60000 });
+  assert.deepEqual(await page.locator(".sides pre").allTextContents(), [
+    "Within 30 days.",
+    "Within 15 days.",
+  ]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await page.setViewportSize({ width: 1280, height: 900 });
   assert.equal(await page.locator("details").count(), 2);
   const headers = { Authorization: "Bearer " + process.env.TEST_KEY };
   const api = "http://127.0.0.1:8000/v1/";
@@ -45,11 +56,25 @@ try {
     },
   });
   assert.equal(response.status(), 202);
+  await click("New revision");
+  await page
+    .getByLabel("Content")
+    .fill("Within 15 days.\n\nKeep your receipt.");
+  await click("Save revision");
+  await page.getByText("1 added").waitFor({ timeout: 60000 });
+  await page.getByLabel("Include unchanged passages").check();
+  assert.equal(await page.locator(".change").count(), 2);
+  await page.getByLabel("Compare revisions").selectOption("2");
+  await page.getByText("Changed number.").waitFor();
+  if (process.env.VR_SCREENSHOT)
+    await page.screenshot({ path: process.env.VR_SCREENSHOT });
   await click("Answers");
   await page.getByLabel("Search answers").fill(externalId);
   await page.getByText(externalId, { exact: false }).waitFor();
   await page.getByText(/Incomplete tracking/).waitFor({ timeout: 60000 });
-  await page.getByText(/Test policy · v1 · (unverified|verified support)/).waitFor();
+  await page
+    .getByText(/Test policy · v1 · (unverified|verified support)/)
+    .waitFor();
   assert.equal(await page.locator("blockquote").innerText(), "Within 30 days.");
   await page.getByLabel("Tracking status").selectOption("completed");
   await page.getByText("No matching answers.").waitFor();

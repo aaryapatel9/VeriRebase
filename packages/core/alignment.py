@@ -29,7 +29,7 @@ class Block:
         return asdict(self)
 
 
-def segment(chunks):
+def segment(chunks) -> list[Block]:
     hierarchy: list[tuple[int, str]] = []
     result: list[Block] = []
     for chunk in chunks:
@@ -82,7 +82,7 @@ def segment(chunks):
     return result
 
 
-def ordered(matches):
+def ordered(matches: dict[int, int]) -> set[int]:
     """Old indices in a longest increasing subsequence of new positions."""
     ends: list[int] = []
     indices: list[int] = []
@@ -104,7 +104,7 @@ def ordered(matches):
     return stable
 
 
-def identical(left, right):
+def identical(left: list[Block], right: list[Block]) -> dict[int, int]:
     matches: dict[int, int] = {}
     used: set[int] = set()
     for scoped in (True, False):
@@ -124,7 +124,7 @@ def identical(left, right):
     return matches
 
 
-def splits(single, many, src, dst):
+def splits(single, many, src, dst) -> tuple[set[int], set[int]]:
     """Flag exact reflow across paragraph boundaries without inventing pairings."""
     lookup: dict[str, list[int]] = defaultdict(list)
     for i in src:
@@ -158,7 +158,7 @@ def dice(a, b):
     return 2 * len(a & b) / max(1, len(a) + len(b))
 
 
-def candidates(left, right, src, dst, model, limits):
+def candidates(left, right, src, dst, model, limits: set[str]):
     # Small documents use exhaustive comparison. Bound work for large revisions.
     index: dict[str, list[int]] = defaultdict(list)
     target = {}
@@ -202,7 +202,7 @@ def candidates(left, right, src, dst, model, limits):
             yield i, j, score, {"lexical": round(lexical, 5), "cosine": cosine}
 
 
-def align(left, right, model, limits, threshold, margin):
+def align(left, right, model, limits: set[str], threshold: float, margin: float):
     exact = identical(left, right)
     stable = ordered(exact)
     for i, j in sorted(exact.items()):

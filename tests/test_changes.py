@@ -151,3 +151,77 @@ def test_advisor():
     assert row["classification"] == "narrowed" and len(sent) == 1
     with pytest.raises(ValueError):
         Settings(alignment=-1)
+
+
+def test_preserve_unmatched_and_bound_work():
+    old = "\n\n".join(f"Plan {i} ends early." for i in range(140))
+    new = "\n\n".join(f"Plan {i} starts now." for i in range(140))
+    result = compare(old, new, model=Model(["n"] * 64))
+    assert {"BOUNDED_ALIGNMENT", "EMBEDDING_BUDGET"} <= set(result["limitations"])
+    for side in ("old", "new"):
+        offsets = [r[side]["start_offset"] for r in result["passages"] if r[side]]
+        assert len(offsets) == len(set(offsets)) == 140
+    assert result["nli_pairs"] <= 32
+
+
+def test_reject_extra_model_fields():
+    def reply(request):
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {"content": '{"label":"material","action":"send"}'},
+                    }
+                ]
+            },
+        )
+
+    advisor = Advisor(
+        "https://example.invalid", "mock", transport=httpx.MockTransport(reply)
+    )
+    result = compare("Fees apply", "Fees apply on arrival", advisor=advisor)
+    assert result["limitations"] == ["ADVISOR_ERROR"]
+    assert result["passages"][0]["classification"] == "unknown"
+
+
+def test_benchmark():
+    from packages.evaluation.changes import cases, run
+
+    examples = cases()
+    assert len({row[0] for row in examples}) == len(examples)
+    assert all(row[3] in {"same", "change", "unknown"} for row in examples)
+    for method in ("lines", "rules"):
+        report = run(examples, method)
+        assert report["total"] == len(report["results"]) == len(examples)
+        assert report["correct"] == sum(
+            r["prediction"] == r["gold"] for r in report["results"]
+        )
+
+
+def test_model_failure_fallback(api, monkeypatch):
+    from apps.worker.changes import process
+
+    c, engine, _ = api
+    first = c.post(
+        "/v1/sources",
+        json={
+            "title": "Returns",
+            "external_id": "returns",
+            "content": "Limit 30 days.",
+        },
+    ).json()
+    path = "/v1/sources/" + first["source_id"]
+    revision = c.post(
+        path + "/versions",
+        json={
+            "expected_previous_version_id": first["version_id"],
+            "content": "Limit 15 days.",
+        },
+    ).json()
+    monkeypatch.setenv("VR_MODELS", "missing")
+    assert process(engine, job_id=revision["job_id"])
+    data = c.get(path + "/changes").json()["items"][0]
+    assert data["summary"]["limitations"] == ["MODELS_UNAVAILABLE"]
+    assert data["passages"][0]["classification"] == "material"
