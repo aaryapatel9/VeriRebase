@@ -1,12 +1,12 @@
 # VeriRebase
 
-VeriRebase tracks how knowledge sources change after an AI application delivers an answer. The first working milestone is a source registry with immutable revision history and background text comparisons.
+VeriRebase records delivered AI answers, extracts claims and links them to passages from the exact source revisions used during generation. Inspect historical quotes, coverage and source edits in a local dashboard.
 
-**Experimental · M0–M1.** Answer ingestion, claim verification, correction review and webhook delivery are planned. A numeric change alone cannot tell you whether an earlier answer was wrong.
+**Experimental · M2.** [Run the Python SDK and RAG example](docs/answers.md) with offline fixtures or a local CPU model stack. Retrospective impact analysis, correction review and webhook delivery remain on the roadmap.
 
 ## Try it locally
 
-Install Docker with Compose and Python 3.11 or later. On Windows use Docker Desktop in Linux container mode. From the repository root run
+Install Docker with Compose and Python 3.11 or later. On Windows use Docker Desktop in Linux container mode. The default stack requires no weights or provider credentials. Claim extraction falls back to unverified candidates until you configure an extractor. From the repository root run
 
 ```sh
 python setup_local.py
@@ -30,6 +30,11 @@ Send `Authorization: Bearer <project key>` on data requests. Issue a key for ano
 | GET /v1/sources | Project documents and their current revision numbers |
 | POST /v1/sources/{id}/versions | Submit content and expected_previous_version_id with a complete metadata snapshot |
 | GET /v1/sources/{id}/versions | Newest first, including raw and normalized text |
+| GET /v1/sources/{id}/versions/{version_id}/chunks | Version-specific passages and Unicode offsets |
+| POST /v1/answers | Record a delivery and queue claim extraction |
+| GET /v1/answers | Search and filter recorded answers |
+| GET /v1/answers/{id} | Exact response, references and tracking status |
+| GET /v1/answers/{id}/claims | Claim occurrences, evidence and verification scores |
 | GET /v1/jobs/{id} | Queued, completed or failed comparison with the exact version pair |
 
 List endpoints accept `limit` and the prior response's `next_cursor` as `cursor`. Choose a fresh `Idempotency-Key` for each logical write and reuse it on retries. A stale version or changed payload under the same key returns 409. See [demo.py](demo.py) for a complete request sequence.
@@ -38,9 +43,9 @@ List endpoints accept `limit` and the prior response's `next_cursor` as `cursor`
 
 FastAPI authenticates each request against a hashed, project-scoped key. The PostgreSQL transaction locks the project while checking the request fingerprint, inserting a revision and recording its comparison job. This intentionally serializes writes per project. Alembic runs at API startup.
 
-The jobs table doubles as a durable work queue. Celery Beat periodically sends a wake-up through Redis. A worker locks the next queued row with SKIP LOCKED, computes a bounded local comparison and commits the result in the same transaction. A lost wake-up is recovered on the next tick. Run a single scheduler. Detector failures become failed jobs. Longer inference tasks will need leases and retries.
+Celery Beat periodically sends a wake-up through Redis. A worker locks the next queued source job with SKIP LOCKED, computes a bounded local comparison and commits the result in the same transaction. A lost wake-up is recovered on the next tick. Run a single scheduler. Answer jobs use expiring leases and bounded retries so inference can run outside database transactions.
 
-Text is normalized to Unicode NFC with LF line endings. The baseline compares multisets of whitespace-normalized lines and decimal tokens. It ignores line order and can miss meaning changes, including swapped amounts. The 20 original synthetic cases in [benchmarks](benchmarks/seed.json) are regression fixtures only. No model or external provider is used.
+Source text is normalized to Unicode NFC with LF line endings. The baseline compares multisets of whitespace-normalized lines and decimal tokens. It ignores line order and can miss meaning changes, including swapped amounts. The 20 original synthetic cases in [benchmarks](benchmarks/seed.json) are regression fixtures only.
 
 ## Roadmap
 

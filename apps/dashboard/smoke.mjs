@@ -49,7 +49,7 @@ try {
   await page.getByLabel("Search answers").fill(externalId);
   await page.getByText(externalId, { exact: false }).waitFor();
   await page.getByText(/Incomplete tracking/).waitFor({ timeout: 60000 });
-  await page.getByText("Test policy · v1 · unverified").waitFor();
+  await page.getByText(/Test policy · v1 · (unverified|verified support)/).waitFor();
   assert.equal(await page.locator("blockquote").innerText(), "Within 30 days.");
   await page.getByLabel("Tracking status").selectOption("completed");
   await page.getByText("No matching answers.").waitFor();
@@ -63,7 +63,7 @@ try {
   );
   await click("Disconnect");
   await page.getByPlaceholder("Enter API key").waitFor();
-  console.log("Dashboard source workflow passed");
+  console.log("Dashboard source and answer workflows passed");
 } finally {
   await browser.close();
 }

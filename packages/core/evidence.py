@@ -12,7 +12,7 @@ def tokens(text):
 def facts(text):
     return Counter(
         re.findall(
-            r"\d+(?:[.,]\d+)?%?|\b(?:never|no|not|without|except|unless)\b",
+            r"[$€£¥]|\d+(?:[.,]\d+)?%?|\b(?:never|no|not|without|except|unless|only|if|days?|hours?|minutes?|months?|years?|weeks?|kg|g|mg|km|cm|mm|ml|lbs?)\b|n['’]t\b",
             text.casefold(),
         )
     )

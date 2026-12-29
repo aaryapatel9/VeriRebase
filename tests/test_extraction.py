@@ -204,3 +204,56 @@ def test_models(api):
     link = item["evidence"][0]
     assert link["relation"] == "verified_support"
     assert link["scores"]["cosine"] > 0.99 and link["scores"]["entailment"] >= 0.9
+
+
+def test_units_and_qualifiers():
+    from packages.core.evidence import facts
+
+    assert facts("30 days") != facts("30 months")
+    assert facts("30 days") != facts("not 30 days")
+    parts = [atom("Not"), atom("eligible.")]
+    items, meta = extract("Not eligible.", chat(json.dumps({"claims": parts})))
+    assert "PROVIDER_OR_SPAN_ERROR" in meta["limitations"]
+    assert items[0]["text"] == "Not eligible."
+
+
+def test_bounded_fallback():
+    items, meta = extract("\n".join(f"{i}." for i in range(80)), None)
+    assert len(items) == 48
+    assert "CLAIM_LIMIT" in meta["limitations"]
+
+
+def test_transient_failure_and_attempt_limit(api):
+    class Broken:
+        name = model = "broken"
+
+        def complete(self, sentences):
+            raise RuntimeError("do not persist sensitive text")
+
+    c, db, _ = api
+    job, path, _ = delivery(c)
+    for attempt in range(3):
+        with db.begin() as conn:
+            conn.execute(
+                update(analysis).where(analysis.c.id == job).values(lease_until=None)
+            )
+        assert process_answer(db, job_id=job, provider=Broken())
+        result = c.get(path).json()["job"]
+        assert result["state"] == ("failed" if attempt == 2 else "queued")
+        assert result["result"] == {"error_code": "ANALYSIS_ERROR"}
+    assert not process_answer(db, job_id=job)
+    assert c.get(path + "/claims").json()["items"] == []
+
+
+@pytest.mark.skipif(
+    not os.getenv("VR_TEST_LLM"), reason="Explicit local Qwen smoke test"
+)
+def test_real_extraction():
+    url = (
+        "http://llm:8080/v1"
+        if os.getenv("VR_TEST_LLM") == "compose"
+        else "http://127.0.0.1:18091/v1"
+    )
+    items, meta = extract(DEMO, Chat(url, "qwen2.5-0.5b-instruct-q4_k_m"))
+    assert not meta["limitations"] and meta["usage"]["total_tokens"] > 0
+    assert items[0]["text"] == DEMO and items[0]["kind"] == "factual"

@@ -10,6 +10,19 @@ from apps.api.db import issue_key
 from migrations.schema_002 import metadata
 
 
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    for name in (
+        "VR_LLM_URL",
+        "VR_LLM_KEY",
+        "VR_LLM_MODEL",
+        "VR_FIXTURE",
+        "VR_MODELS",
+        "VR_TOP_K",
+    ):
+        monkeypatch.delenv(name, raising=False)
+
+
 @pytest.fixture
 def api(tmp_path, monkeypatch):
     engine = create_engine(

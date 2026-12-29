@@ -1,0 +1,26 @@
+# Layer on top of compose.models.yml to add an entirely local extractor.
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:f4f011fbe563d864a1cac994d9f12962c58ce6b2cc62eaf75da758a85e2fb6b2
+    command: ["-m","/model.gguf","--host","0.0.0.0","--port","8080","-c","4096","-t","4","-np","1","--alias","qwen2.5-0.5b-instruct-q4_k_m","--log-disable"]
+    volumes:
+      - type: bind
+        source: ./.models/qwen.gguf
+        target: /model.gguf
+        read_only: true
+        bind:
+          create_host_path: false
+    ports: ["127.0.0.1:18091:8080"]
+    healthcheck:
+      test: ["CMD","curl","-f","http://localhost:8080/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  worker:
+    environment:
+      VR_LLM_URL: http://llm:8080/v1
+      VR_LLM_MODEL: qwen2.5-0.5b-instruct-q4_k_m
+      VR_LLM_KEY: ""
+      VR_FIXTURE: "0"
+    depends_on:
+      llm: {condition: service_healthy}

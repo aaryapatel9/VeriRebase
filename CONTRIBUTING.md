@@ -16,4 +16,6 @@ npm --prefix apps/dashboard run check
 
 Default tests use temporary SQLite databases. TEST_DATABASE_URL must point only to a disposable migrated database without a competing worker. The GitHub workflow demonstrates PostgreSQL setup and the Playwright smoke test. The smoke test uses Edge by default, or Chrome with BROWSER_CHANNEL=chrome and a dedicated TEST_KEY.
 
-Keep schema_001 frozen. For the next migration, separate the new runtime metadata from this baseline. Preserve existing source and revision IDs.
+Keep schema_001, schema_002 and the passage splitter used for migration 002 reproducible. Preserve existing source, revision and passage IDs.
+
+For model checks follow [the local CPU setup](docs/answers.md), then run `uv sync --frozen --extra models`. Set VR_TEST_MODELS to .models and VR_TEST_LLM to 1 before running pytest from that environment. The latter contacts the local Qwen server on port 18091 with fictional input. CI skips these two optional checks. The SDK packaging check installs the unpublished client before exercising the demo.
