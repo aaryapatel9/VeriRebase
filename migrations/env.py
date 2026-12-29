@@ -1,7 +1,7 @@
 from alembic import context
 
 from apps.api.db import engine
-from migrations.schema_002 import metadata
+from migrations.schema_003 import metadata
 
 with engine.connect() as connection:
     context.configure(connection=connection, target_metadata=metadata)

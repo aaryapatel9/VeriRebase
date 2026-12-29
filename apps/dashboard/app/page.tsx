@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect, FormEvent } from "react";
+import { useState, FormEvent } from "react";
+import Changes from "./changes";
 import Answers from "./answers";
 import {
   GitFork,
@@ -31,10 +32,6 @@ type Version = {
   scope: Record<string, string>;
   content_type: string;
 };
-type Job = {
-  state: string;
-  result?: { kind: string; added: string[]; removed: string[] };
-};
 const date = (v: string) =>
   new Date(v).toLocaleString(undefined, {
     dateStyle: "medium",
@@ -55,9 +52,7 @@ export default function Home() {
     [mode, setMode] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
-    [search, filter] = useState(""),
-    [job, setJob] = useState(""),
-    [info, setInfo] = useState<Job>();
+    [search, filter] = useState("");
   async function api(path: string, token: string, body?: object) {
     const response = await fetch("/v1/" + path, {
       method: body ? "POST" : "GET",
@@ -104,29 +99,7 @@ export default function Home() {
     select(current);
     setVersions(history);
     setMode("");
-    setJob("");
-    setInfo(undefined);
   }
-  useEffect(() => {
-    if (!job) return;
-    let stopped = false;
-    let timer: ReturnType<typeof setTimeout>;
-    async function check() {
-      try {
-        const result = await api("jobs/" + job, key);
-        if (stopped) return;
-        setInfo(result);
-        if (result.state === "queued") timer = setTimeout(check, 1400);
-      } catch {
-        if (!stopped) setError("Could not refresh comparison.");
-      }
-    }
-    check();
-    return () => {
-      stopped = true;
-      clearTimeout(timer);
-    };
-  }, [job, key]);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = Object.fromEntries(new FormData(event.currentTarget));
@@ -149,7 +122,7 @@ export default function Home() {
       );
       filter("");
       await load(key, result.source_id);
-      setJob(result.job_id || "");
+
       if (result.status === "unchanged") setError("No changes detected.");
     });
   }
@@ -350,17 +323,13 @@ export default function Home() {
                     </button>
                   </div>
                   <small>{source.external_id}</small>
-                  {job && (
-                    <div className="diff">
-                      Comparison ·{" "}
-                      {info?.result?.kind || info?.state || "queued"}
-                      {info?.result?.removed?.map((v, i) => (
-                        <del key={i}>{v}</del>
-                      ))}
-                      {info?.result?.added?.map((v, i) => (
-                        <ins key={i}>{v}</ins>
-                      ))}
-                    </div>
+                  {versions.length > 1 && (
+                    <Changes
+                      key={versions[0].id}
+                      token={key}
+                      source={source.id}
+                      latest={versions[0].revision}
+                    />
                   )}
                   <h3>
                     <History /> Version history

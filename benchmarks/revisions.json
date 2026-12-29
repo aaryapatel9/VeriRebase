@@ -1,0 +1,26 @@
+[
+  [
+    "history-overview",
+    "VeriRebase tracks how knowledge sources change after an AI application delivers an answer. The first working milestone is a source registry with immutable revision history and background text comparisons.",
+    "VeriRebase records delivered AI answers, extracts claims and links them to passages from the exact source revisions used during generation. Inspect historical quotes, coverage and source edits in a local dashboard.",
+    "change"
+  ],
+  [
+    "history-install",
+    "Install Docker with Compose and Python 3.11 or later. On Windows use Docker Desktop in Linux container mode. From the repository root run",
+    "Install Docker with Compose and Python 3.11 or later. On Windows use Docker Desktop in Linux container mode. The default stack requires no weights or provider credentials. Claim extraction falls back to unverified candidates until you configure an extractor. From the repository root run",
+    "change"
+  ],
+  [
+    "history-scope",
+    "**Experimental · M0–M1.** Answer ingestion, claim verification, correction review and webhook delivery are planned. A numeric change alone cannot tell you whether an earlier answer was wrong.",
+    "**Experimental · M2.** [Run the Python SDK and RAG example](docs/answers.md) with offline fixtures or a local CPU model stack. Retrospective impact analysis, correction review and webhook delivery remain on the roadmap.",
+    "change"
+  ],
+  [
+    "history-migrations",
+    "Keep schema_001 frozen. For the next migration, separate the new runtime metadata from this baseline. Preserve existing source and revision IDs.",
+    "Keep schema_001, schema_002 and the passage splitter used for migration 002 reproducible. Preserve existing source, revision and passage IDs.",
+    "change"
+  ]
+]

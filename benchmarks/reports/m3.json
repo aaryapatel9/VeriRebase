@@ -1,0 +1,823 @@
+{
+  "timestamp": "2026-12-29T11:41:14.628816+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "python": "3.12.14",
+  "algorithm": "passage-v1",
+  "lock_sha256": "2a61a8c13f863c0633ea06571415cffdb1abe1f3c0a31a9531c0e51febea36df",
+  "algorithm_commit": "0a05ea7348a874d7fab331757a2a770d943fc04e",
+  "dataset_sha256": "40c7f235dfc453281feef057022824a363593a35301c56ece32ae228c7a6b1fd",
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "verifier": "cross-encoder/nli-deberta-v3-small@fa2804872c3b4bd748f38c0185cc85775361e735",
+  "runs": [
+    {
+      "mode": "lines",
+      "total": 31,
+      "correct": 23,
+      "abstentions": 0,
+      "missed_changes": 0,
+      "false_alarms": 5,
+      "median_ms": 0.01,
+      "p95_ms": 0.021,
+      "results": [
+        {
+          "case": "refund",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "numeric"
+          ]
+        },
+        {
+          "case": "unit",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "date",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "currency",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "negation",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "precision",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "numeric"
+          ]
+        },
+        {
+          "case": "swap",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "remove",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "removed"
+          ]
+        },
+        {
+          "case": "add",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "added"
+          ]
+        },
+        {
+          "case": "format",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "format_or_move"
+          ]
+        },
+        {
+          "case": "movement",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "format_or_move"
+          ]
+        },
+        {
+          "case": "extra-space",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "format_or_move"
+          ]
+        },
+        {
+          "case": "duplicate",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "removed"
+          ]
+        },
+        {
+          "case": "substitution",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "location",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "paraphrase",
+          "gold": "same",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "rephrase",
+          "gold": "same",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "payment",
+          "gold": "same",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "synonym",
+          "gold": "same",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "context",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "condition",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "time",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "numeric"
+          ]
+        },
+        {
+          "case": "alias",
+          "gold": "same",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "permission",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "ambiguity",
+          "gold": "unknown",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "split",
+          "gold": "unknown",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "merge",
+          "gold": "unknown",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "history-overview",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "history-install",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "edited"
+          ]
+        },
+        {
+          "case": "history-scope",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "numeric"
+          ]
+        },
+        {
+          "case": "history-migrations",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "numeric"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "rules",
+      "total": 31,
+      "nli_pairs": 0,
+      "correct": 23,
+      "abstentions": 10,
+      "missed_changes": 3,
+      "false_alarms": 1,
+      "median_ms": 0.088,
+      "p95_ms": 0.38,
+      "results": [
+        {
+          "case": "refund",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "unit",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "date",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "currency",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "negation",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "precision",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "swap",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "remove",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "equivalent",
+            "review"
+          ]
+        },
+        {
+          "case": "add",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "equivalent",
+            "review"
+          ]
+        },
+        {
+          "case": "format",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "equivalent"
+          ]
+        },
+        {
+          "case": "movement",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "equivalent",
+            "equivalent"
+          ]
+        },
+        {
+          "case": "extra-space",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "equivalent"
+          ]
+        },
+        {
+          "case": "duplicate",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "equivalent",
+            "equivalent",
+            "review"
+          ]
+        },
+        {
+          "case": "substitution",
+          "gold": "change",
+          "prediction": "unknown",
+          "signals": [
+            "unknown"
+          ]
+        },
+        {
+          "case": "location",
+          "gold": "change",
+          "prediction": "unknown",
+          "signals": [
+            "unknown"
+          ]
+        },
+        {
+          "case": "paraphrase",
+          "gold": "same",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "rephrase",
+          "gold": "same",
+          "prediction": "unknown",
+          "signals": [
+            "unknown"
+          ]
+        },
+        {
+          "case": "payment",
+          "gold": "same",
+          "prediction": "unknown",
+          "signals": [
+            "unknown"
+          ]
+        },
+        {
+          "case": "synonym",
+          "gold": "same",
+          "prediction": "unknown",
+          "signals": [
+            "unknown"
+          ]
+        },
+        {
+          "case": "context",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "review",
+            "review",
+            "review"
+          ]
+        },
+        {
+          "case": "condition",
+          "gold": "change",
+          "prediction": "unknown",
+          "signals": [
+            "unknown"
+          ]
+        },
+        {
+          "case": "time",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "alias",
+          "gold": "same",
+          "prediction": "unknown",
+          "signals": [
+            "unknown"
+          ]
+        },
+        {
+          "case": "permission",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "ambiguity",
+          "gold": "unknown",
+          "prediction": "unknown",
+          "signals": [
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        },
+        {
+          "case": "split",
+          "gold": "unknown",
+          "prediction": "unknown",
+          "signals": [
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        },
+        {
+          "case": "merge",
+          "gold": "unknown",
+          "prediction": "unknown",
+          "signals": [
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        },
+        {
+          "case": "history-overview",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "review",
+            "review"
+          ]
+        },
+        {
+          "case": "history-install",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "history-scope",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "review",
+            "review"
+          ]
+        },
+        {
+          "case": "history-migrations",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "total": 31,
+      "nli_pairs": 9,
+      "correct": 29,
+      "abstentions": 4,
+      "missed_changes": 1,
+      "false_alarms": 1,
+      "median_ms": 8.071,
+      "p95_ms": 59.533,
+      "results": [
+        {
+          "case": "refund",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "unit",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "date",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "currency",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "negation",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "precision",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "swap",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "remove",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "equivalent",
+            "review"
+          ]
+        },
+        {
+          "case": "add",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "equivalent",
+            "review"
+          ]
+        },
+        {
+          "case": "format",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "equivalent"
+          ]
+        },
+        {
+          "case": "movement",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "equivalent",
+            "equivalent"
+          ]
+        },
+        {
+          "case": "extra-space",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "equivalent"
+          ]
+        },
+        {
+          "case": "duplicate",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "equivalent",
+            "equivalent",
+            "review"
+          ]
+        },
+        {
+          "case": "substitution",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "contradiction"
+          ]
+        },
+        {
+          "case": "location",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "contradiction"
+          ]
+        },
+        {
+          "case": "paraphrase",
+          "gold": "same",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "rephrase",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "equivalent"
+          ]
+        },
+        {
+          "case": "payment",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "equivalent"
+          ]
+        },
+        {
+          "case": "synonym",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "equivalent"
+          ]
+        },
+        {
+          "case": "context",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "review",
+            "contradiction"
+          ]
+        },
+        {
+          "case": "condition",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "new_entails_old"
+          ]
+        },
+        {
+          "case": "time",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "alias",
+          "gold": "same",
+          "prediction": "same",
+          "signals": [
+            "equivalent"
+          ]
+        },
+        {
+          "case": "permission",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "ambiguity",
+          "gold": "unknown",
+          "prediction": "unknown",
+          "signals": [
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        },
+        {
+          "case": "split",
+          "gold": "unknown",
+          "prediction": "unknown",
+          "signals": [
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        },
+        {
+          "case": "merge",
+          "gold": "unknown",
+          "prediction": "unknown",
+          "signals": [
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        },
+        {
+          "case": "history-overview",
+          "gold": "change",
+          "prediction": "unknown",
+          "signals": [
+            "unknown"
+          ]
+        },
+        {
+          "case": "history-install",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "history-scope",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        },
+        {
+          "case": "history-migrations",
+          "gold": "change",
+          "prediction": "change",
+          "signals": [
+            "material"
+          ]
+        }
+      ]
+    }
+  ]
+}

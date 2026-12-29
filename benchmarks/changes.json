@@ -1,0 +1,164 @@
+[
+  [
+    "refund",
+    "30 days to return items.",
+    "15 days to return items.",
+    "change"
+  ],
+  [
+    "unit",
+    "Delivery in 24 hours.",
+    "Delivery in 24 days.",
+    "change"
+  ],
+  [
+    "date",
+    "Starts 2027-01-02.",
+    "Starts 2027-02-01.",
+    "change"
+  ],
+  [
+    "currency",
+    "The fee is $15.",
+    "The fee is €15.",
+    "change"
+  ],
+  [
+    "negation",
+    "Returns are allowed.",
+    "Returns are not allowed.",
+    "change"
+  ],
+  [
+    "precision",
+    "The limit is 0.25 kg.",
+    "The limit is 2.5 kg.",
+    "change"
+  ],
+  [
+    "swap",
+    "Standard 5, premium 9.",
+    "Standard 9, premium 5.",
+    "change"
+  ],
+  [
+    "remove",
+    "Keep this.\n\nLimit applies.",
+    "Keep this.",
+    "change"
+  ],
+  [
+    "add",
+    "Returns accepted.",
+    "Returns accepted.\n\nExceptions apply.",
+    "change"
+  ],
+  [
+    "format",
+    "Total  5 kg.",
+    "Total 5 kg.",
+    "same"
+  ],
+  [
+    "movement",
+    "Alpha\n\nBeta",
+    "Beta\n\nAlpha",
+    "same"
+  ],
+  [
+    "extra-space",
+    "Open on Monday.",
+    "Open  on Monday.",
+    "same"
+  ],
+  [
+    "duplicate",
+    "Red\n\nBlue\n\nBlue",
+    "Red\n\nBlue",
+    "change"
+  ],
+  [
+    "substitution",
+    "The door is open.",
+    "The door is closed.",
+    "change"
+  ],
+  [
+    "location",
+    "The office is in Paris.",
+    "The office is in London.",
+    "change"
+  ],
+  [
+    "paraphrase",
+    "Shipping is free.",
+    "There is no charge for shipping.",
+    "same"
+  ],
+  [
+    "rephrase",
+    "The shop is closed.",
+    "The store is closed.",
+    "same"
+  ],
+  [
+    "payment",
+    "You can pay by card.",
+    "Payment by card is accepted.",
+    "same"
+  ],
+  [
+    "synonym",
+    "Your parcel has shipped.",
+    "Your package has been dispatched.",
+    "same"
+  ],
+  [
+    "context",
+    "# Adults\nFree shipping.",
+    "# Students\nFree shipping.",
+    "change"
+  ],
+  [
+    "condition",
+    "Passes are accepted.",
+    "Passes are accepted on weekends.",
+    "change"
+  ],
+  [
+    "time",
+    "Doors open at 07:00.",
+    "Doors open at 17:00.",
+    "change"
+  ],
+  [
+    "alias",
+    "The event is online.",
+    "The event is virtual.",
+    "same"
+  ],
+  [
+    "permission",
+    "You must bring ID.",
+    "You may bring ID.",
+    "change"
+  ],
+  [
+    "ambiguity",
+    "North plan valid.\n\nSouth plan valid.",
+    "East plan valid.",
+    "unknown"
+  ],
+  [
+    "split",
+    "Access is open. Bring ID.",
+    "Access is open.\n\nBring ID.",
+    "unknown"
+  ],
+  [
+    "merge",
+    "Pay today.\n\nReceive tomorrow.",
+    "Pay today. Receive tomorrow.",
+    "unknown"
+  ]
+]
