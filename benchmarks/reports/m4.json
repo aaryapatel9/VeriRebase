@@ -1,0 +1,2358 @@
+{
+  "timestamp": "2026-12-29T12:59:24.705927+00:00",
+  "algorithm": "impact-v1",
+  "git": "859cf46f7e03439ab7edf880d9526b17e0fd34a5",
+  "dataset_sha256": "d7d3ad63cadd48c83300224a7c2a74dc0108512f05fe06b06eb702cbe705050e",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "lock_sha256": "2a61a8c13f863c0633ea06571415cffdb1abe1f3c0a31a9531c0e51febea36df",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "python": "3.12.14",
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "nli": "cross-encoder/nli-deberta-v3-small@fa2804872c3b4bd748f38c0185cc85775361e735",
+  "runs": [
+    {
+      "mode": "all",
+      "cases": 30,
+      "candidate_reduction": 0.0,
+      "coverage": 0.7,
+      "resolved_accuracy": 1.0,
+      "candidates": 30,
+      "gold_positive": 9,
+      "candidate_recall": 1.0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "verdict_matches": 29,
+      "abstentions": 9,
+      "per_verdict_f1": {
+        "valid": 0.9474,
+        "historically_valid": 1.0,
+        "outdated": 1.0,
+        "correction_required": 1.0,
+        "unsupported": 1.0,
+        "needs_review": 0.9412
+      },
+      "macro_f1": 0.9814,
+      "confusion": {
+        "valid": {
+          "valid": 9,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 1
+        },
+        "historically_valid": {
+          "valid": 0,
+          "historically_valid": 2,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "outdated": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 2,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "correction_required": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 7,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "unsupported": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 1,
+          "needs_review": 0
+        },
+        "needs_review": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 8
+        }
+      },
+      "nli_calls": 3,
+      "median_ms": 0.019,
+      "p95_ms": 18.63,
+      "rows": [
+        {
+          "name": "retro",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "later",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "historically_valid",
+          "method": "single_scalar"
+        },
+        {
+          "name": "late-ingestion",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "outdated",
+          "method": "single_scalar"
+        },
+        {
+          "name": "current",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "outdated",
+          "method": "single_scalar"
+        },
+        {
+          "name": "as-of",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "historically_valid",
+          "method": "single_scalar"
+        },
+        {
+          "name": "unknown-time",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "unknown-intent",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "missing-rank",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "conflict",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "stronger",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "single_scalar"
+        },
+        {
+          "name": "weaker",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "removed",
+          "gold": "unsupported",
+          "selected": true,
+          "prediction": "unsupported",
+          "method": "withdrawn"
+        },
+        {
+          "name": "backup",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "withdrawn"
+        },
+        {
+          "name": "mismatch",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "scoped",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "question",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "uncertain-original",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "document",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "document-unchanged",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "exact"
+        },
+        {
+          "name": "price",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "negation",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "semantic",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "nli"
+        },
+        {
+          "name": "location",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "irrelevant-edit",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "exact"
+        },
+        {
+          "name": "moved",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "exact"
+        },
+        {
+          "name": "unchanged-limit",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "exact"
+        },
+        {
+          "name": "unrelated-faq",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "exact"
+        },
+        {
+          "name": "unrelated-warranty",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "exact"
+        },
+        {
+          "name": "unrelated-shipping",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "exact"
+        },
+        {
+          "name": "future-date",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        }
+      ]
+    },
+    {
+      "mode": "document",
+      "cases": 30,
+      "candidate_reduction": 0.1,
+      "coverage": 1.0,
+      "resolved_accuracy": 0.3333,
+      "candidates": 27,
+      "gold_positive": 9,
+      "candidate_recall": 1.0,
+      "tp": 9,
+      "fp": 18,
+      "fn": 0,
+      "precision": 0.3333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "false_positive_rate": 0.8571,
+      "verdict_matches": 10,
+      "abstentions": 0,
+      "per_verdict_f1": {
+        "valid": 0.4615,
+        "historically_valid": 0.0,
+        "outdated": 0.0,
+        "correction_required": 0.4118,
+        "unsupported": 0.0,
+        "needs_review": 0.0
+      },
+      "macro_f1": 0.1455,
+      "confusion": {
+        "valid": {
+          "valid": 3,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 7,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "historically_valid": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 2,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "outdated": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 2,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "correction_required": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 7,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "unsupported": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 1,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "needs_review": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 8,
+          "unsupported": 0,
+          "needs_review": 0
+        }
+      },
+      "nli_calls": 0,
+      "median_ms": 0.002,
+      "p95_ms": 0.003,
+      "rows": [
+        {
+          "name": "retro",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "later",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "late-ingestion",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "current",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "as-of",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "unknown-time",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "unknown-intent",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "missing-rank",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "conflict",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "stronger",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "weaker",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "removed",
+          "gold": "unsupported",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "backup",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "mismatch",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "scoped",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "question",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "uncertain-original",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "document",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "document-unchanged",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "price",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "negation",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "semantic",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "location",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "irrelevant-edit",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "moved",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "unchanged-limit",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "unrelated-faq",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-warranty",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-shipping",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "future-date",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        }
+      ]
+    },
+    {
+      "mode": "exact",
+      "cases": 30,
+      "candidate_reduction": 0.2333,
+      "coverage": 1.0,
+      "resolved_accuracy": 0.4667,
+      "candidates": 23,
+      "gold_positive": 9,
+      "candidate_recall": 1.0,
+      "tp": 9,
+      "fp": 14,
+      "fn": 0,
+      "precision": 0.3913,
+      "recall": 1.0,
+      "f1": 0.5625,
+      "false_positive_rate": 0.6667,
+      "verdict_matches": 14,
+      "abstentions": 0,
+      "per_verdict_f1": {
+        "valid": 0.8235,
+        "historically_valid": 0.0,
+        "outdated": 0.0,
+        "correction_required": 0.4667,
+        "unsupported": 0.0,
+        "needs_review": 0.0
+      },
+      "macro_f1": 0.215,
+      "confusion": {
+        "valid": {
+          "valid": 7,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 3,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "historically_valid": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 2,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "outdated": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 2,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "correction_required": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 7,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "unsupported": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 1,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "needs_review": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 8,
+          "unsupported": 0,
+          "needs_review": 0
+        }
+      },
+      "nli_calls": 0,
+      "median_ms": 0.001,
+      "p95_ms": 0.004,
+      "rows": [
+        {
+          "name": "retro",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "later",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "late-ingestion",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "current",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "as-of",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "unknown-time",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "unknown-intent",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "missing-rank",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "conflict",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "stronger",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "weaker",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "removed",
+          "gold": "unsupported",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "backup",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "mismatch",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "scoped",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "question",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "uncertain-original",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "document",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "document-unchanged",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "price",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "negation",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "semantic",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "location",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "irrelevant-edit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "moved",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unchanged-limit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-faq",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-warranty",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-shipping",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "future-date",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        }
+      ]
+    },
+    {
+      "mode": "rules",
+      "cases": 30,
+      "candidate_reduction": 0.2,
+      "coverage": 0.6333,
+      "resolved_accuracy": 1.0,
+      "candidates": 24,
+      "gold_positive": 9,
+      "candidate_recall": 1.0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.7778,
+      "f1": 0.875,
+      "false_positive_rate": 0.0,
+      "verdict_matches": 27,
+      "abstentions": 11,
+      "per_verdict_f1": {
+        "valid": 0.9474,
+        "historically_valid": 1.0,
+        "outdated": 1.0,
+        "correction_required": 0.8333,
+        "unsupported": 1.0,
+        "needs_review": 0.8421
+      },
+      "macro_f1": 0.9371,
+      "confusion": {
+        "valid": {
+          "valid": 9,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 1
+        },
+        "historically_valid": {
+          "valid": 0,
+          "historically_valid": 2,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "outdated": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 2,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "correction_required": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 5,
+          "unsupported": 0,
+          "needs_review": 2
+        },
+        "unsupported": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 1,
+          "needs_review": 0
+        },
+        "needs_review": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 8
+        }
+      },
+      "nli_calls": 0,
+      "median_ms": 0.019,
+      "p95_ms": 0.027,
+      "rows": [
+        {
+          "name": "retro",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "later",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "historically_valid",
+          "method": "single_scalar"
+        },
+        {
+          "name": "late-ingestion",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "outdated",
+          "method": "single_scalar"
+        },
+        {
+          "name": "current",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "outdated",
+          "method": "single_scalar"
+        },
+        {
+          "name": "as-of",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "historically_valid",
+          "method": "single_scalar"
+        },
+        {
+          "name": "unknown-time",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "unknown-intent",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "missing-rank",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "conflict",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "stronger",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "single_scalar"
+        },
+        {
+          "name": "weaker",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "removed",
+          "gold": "unsupported",
+          "selected": true,
+          "prediction": "unsupported",
+          "method": "withdrawn"
+        },
+        {
+          "name": "backup",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "withdrawn"
+        },
+        {
+          "name": "mismatch",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "scoped",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "question",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "uncertain-original",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "document",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "document-unchanged",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "exact"
+        },
+        {
+          "name": "price",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "negation",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "no_nli"
+        },
+        {
+          "name": "semantic",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "no_nli"
+        },
+        {
+          "name": "location",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "no_nli"
+        },
+        {
+          "name": "irrelevant-edit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "moved",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unchanged-limit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-faq",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-warranty",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-shipping",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "future-date",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        }
+      ]
+    },
+    {
+      "mode": "no_time",
+      "cases": 30,
+      "candidate_reduction": 0.2,
+      "coverage": 0.9667,
+      "resolved_accuracy": 0.5517,
+      "candidates": 24,
+      "gold_positive": 9,
+      "candidate_recall": 1.0,
+      "tp": 9,
+      "fp": 11,
+      "fn": 0,
+      "precision": 0.45,
+      "recall": 1.0,
+      "f1": 0.6207,
+      "false_positive_rate": 0.5238,
+      "verdict_matches": 16,
+      "abstentions": 1,
+      "per_verdict_f1": {
+        "valid": 0.8889,
+        "historically_valid": 0.0,
+        "outdated": 0.0,
+        "correction_required": 0.5185,
+        "unsupported": 1.0,
+        "needs_review": 0.0
+      },
+      "macro_f1": 0.4012,
+      "confusion": {
+        "valid": {
+          "valid": 8,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 1,
+          "unsupported": 0,
+          "needs_review": 1
+        },
+        "historically_valid": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 2,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "outdated": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 2,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "correction_required": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 7,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "unsupported": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 1,
+          "needs_review": 0
+        },
+        "needs_review": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 8,
+          "unsupported": 0,
+          "needs_review": 0
+        }
+      },
+      "nli_calls": 3,
+      "median_ms": 0.015,
+      "p95_ms": 19.241,
+      "rows": [
+        {
+          "name": "retro",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "later",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "late-ingestion",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "current",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "as-of",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "unknown-time",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "unknown-intent",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "missing-rank",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "conflict",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "stronger",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "weaker",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "removed",
+          "gold": "unsupported",
+          "selected": true,
+          "prediction": "unsupported",
+          "method": "withdrawn"
+        },
+        {
+          "name": "backup",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "withdrawn"
+        },
+        {
+          "name": "mismatch",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "scoped",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "question",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "uncertain-original",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "document",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "document-unchanged",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "exact"
+        },
+        {
+          "name": "price",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "negation",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "semantic",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "nli"
+        },
+        {
+          "name": "location",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "irrelevant-edit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "moved",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unchanged-limit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-faq",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-warranty",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-shipping",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "future-date",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        }
+      ]
+    },
+    {
+      "mode": "cosine",
+      "cases": 30,
+      "candidate_reduction": 0.8667,
+      "coverage": 1.0,
+      "resolved_accuracy": 0.3,
+      "candidates": 4,
+      "gold_positive": 9,
+      "candidate_recall": 0.1111,
+      "tp": 1,
+      "fp": 3,
+      "fn": 8,
+      "precision": 0.25,
+      "recall": 0.1111,
+      "f1": 0.1538,
+      "false_positive_rate": 0.1429,
+      "verdict_matches": 9,
+      "abstentions": 0,
+      "per_verdict_f1": {
+        "valid": 0.4444,
+        "historically_valid": 0.0,
+        "outdated": 0.0,
+        "correction_required": 0.1818,
+        "unsupported": 0.0,
+        "needs_review": 0.0
+      },
+      "macro_f1": 0.1044,
+      "confusion": {
+        "valid": {
+          "valid": 8,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 2,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "historically_valid": {
+          "valid": 2,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "outdated": {
+          "valid": 2,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "correction_required": {
+          "valid": 6,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 1,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "unsupported": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 1,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "needs_review": {
+          "valid": 8,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 0
+        }
+      },
+      "nli_calls": 0,
+      "median_ms": 6.961,
+      "p95_ms": 11.663,
+      "rows": [
+        {
+          "name": "retro",
+          "gold": "correction_required",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "later",
+          "gold": "historically_valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "late-ingestion",
+          "gold": "outdated",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "current",
+          "gold": "outdated",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "as-of",
+          "gold": "historically_valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unknown-time",
+          "gold": "needs_review",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unknown-intent",
+          "gold": "needs_review",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "missing-rank",
+          "gold": "needs_review",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "conflict",
+          "gold": "needs_review",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "stronger",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "weaker",
+          "gold": "correction_required",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "removed",
+          "gold": "unsupported",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "backup",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "mismatch",
+          "gold": "needs_review",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "scoped",
+          "gold": "correction_required",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "question",
+          "gold": "needs_review",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "uncertain-original",
+          "gold": "needs_review",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "document",
+          "gold": "correction_required",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "document-unchanged",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "price",
+          "gold": "correction_required",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "negation",
+          "gold": "correction_required",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "semantic",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "location",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": null
+        },
+        {
+          "name": "irrelevant-edit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "moved",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unchanged-limit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-faq",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-warranty",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-shipping",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "future-date",
+          "gold": "needs_review",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        }
+      ]
+    },
+    {
+      "mode": "nli_only",
+      "cases": 30,
+      "candidate_reduction": 0.2,
+      "coverage": 1.0,
+      "resolved_accuracy": 0.5333,
+      "candidates": 24,
+      "gold_positive": 9,
+      "candidate_recall": 1.0,
+      "tp": 9,
+      "fp": 11,
+      "fn": 0,
+      "precision": 0.45,
+      "recall": 1.0,
+      "f1": 0.6207,
+      "false_positive_rate": 0.5238,
+      "verdict_matches": 16,
+      "abstentions": 0,
+      "per_verdict_f1": {
+        "valid": 0.8889,
+        "historically_valid": 0.0,
+        "outdated": 0.0,
+        "correction_required": 0.5185,
+        "unsupported": 0.6667,
+        "needs_review": 0.0
+      },
+      "macro_f1": 0.3457,
+      "confusion": {
+        "valid": {
+          "valid": 8,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 1,
+          "unsupported": 1,
+          "needs_review": 0
+        },
+        "historically_valid": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 2,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "outdated": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 2,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "correction_required": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 7,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "unsupported": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 1,
+          "needs_review": 0
+        },
+        "needs_review": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 8,
+          "unsupported": 0,
+          "needs_review": 0
+        }
+      },
+      "nli_calls": 22,
+      "median_ms": 20.022,
+      "p95_ms": 24.468,
+      "rows": [
+        {
+          "name": "retro",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "later",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "late-ingestion",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "current",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "as-of",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "unknown-time",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "unknown-intent",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "missing-rank",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "conflict",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "stronger",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "weaker",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "removed",
+          "gold": "unsupported",
+          "selected": true,
+          "prediction": "unsupported",
+          "method": "withdrawn"
+        },
+        {
+          "name": "backup",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "unsupported",
+          "method": "withdrawn"
+        },
+        {
+          "name": "mismatch",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "scoped",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "question",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "uncertain-original",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "document",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "document-unchanged",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "nli"
+        },
+        {
+          "name": "price",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "negation",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "semantic",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "nli"
+        },
+        {
+          "name": "location",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "irrelevant-edit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "moved",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unchanged-limit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-faq",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-warranty",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-shipping",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "future-date",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "cases": 30,
+      "candidate_reduction": 0.2,
+      "coverage": 0.7,
+      "resolved_accuracy": 1.0,
+      "candidates": 24,
+      "gold_positive": 9,
+      "candidate_recall": 1.0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "verdict_matches": 29,
+      "abstentions": 9,
+      "per_verdict_f1": {
+        "valid": 0.9474,
+        "historically_valid": 1.0,
+        "outdated": 1.0,
+        "correction_required": 1.0,
+        "unsupported": 1.0,
+        "needs_review": 0.9412
+      },
+      "macro_f1": 0.9814,
+      "confusion": {
+        "valid": {
+          "valid": 9,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 1
+        },
+        "historically_valid": {
+          "valid": 0,
+          "historically_valid": 2,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "outdated": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 2,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "correction_required": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 7,
+          "unsupported": 0,
+          "needs_review": 0
+        },
+        "unsupported": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 1,
+          "needs_review": 0
+        },
+        "needs_review": {
+          "valid": 0,
+          "historically_valid": 0,
+          "outdated": 0,
+          "correction_required": 0,
+          "unsupported": 0,
+          "needs_review": 8
+        }
+      },
+      "nli_calls": 3,
+      "median_ms": 0.024,
+      "p95_ms": 20.696,
+      "rows": [
+        {
+          "name": "retro",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "later",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "historically_valid",
+          "method": "single_scalar"
+        },
+        {
+          "name": "late-ingestion",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "outdated",
+          "method": "single_scalar"
+        },
+        {
+          "name": "current",
+          "gold": "outdated",
+          "selected": true,
+          "prediction": "outdated",
+          "method": "single_scalar"
+        },
+        {
+          "name": "as-of",
+          "gold": "historically_valid",
+          "selected": true,
+          "prediction": "historically_valid",
+          "method": "single_scalar"
+        },
+        {
+          "name": "unknown-time",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "unknown-intent",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "missing-rank",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "conflict",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "stronger",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "single_scalar"
+        },
+        {
+          "name": "weaker",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "removed",
+          "gold": "unsupported",
+          "selected": true,
+          "prediction": "unsupported",
+          "method": "withdrawn"
+        },
+        {
+          "name": "backup",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "withdrawn"
+        },
+        {
+          "name": "mismatch",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "scoped",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "question",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "uncertain-original",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        },
+        {
+          "name": "document",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "document-unchanged",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "valid",
+          "method": "exact"
+        },
+        {
+          "name": "price",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "single_scalar"
+        },
+        {
+          "name": "negation",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "semantic",
+          "gold": "valid",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "nli"
+        },
+        {
+          "name": "location",
+          "gold": "correction_required",
+          "selected": true,
+          "prediction": "correction_required",
+          "method": "nli"
+        },
+        {
+          "name": "irrelevant-edit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "moved",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unchanged-limit",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-faq",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-warranty",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "unrelated-shipping",
+          "gold": "valid",
+          "selected": false,
+          "prediction": "valid",
+          "method": null
+        },
+        {
+          "name": "future-date",
+          "gold": "needs_review",
+          "selected": true,
+          "prediction": "needs_review",
+          "method": "single_scalar"
+        }
+      ]
+    }
+  ]
+}
