@@ -3,7 +3,7 @@
 import random
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import or_, select, true
+from sqlalchemy import func, or_, select, true
 
 from apps.api.db import uid
 from migrations.schema_001 import projects, versions
@@ -62,12 +62,21 @@ def late_claims(conn, project, answer_id):
             new.c.revision > old.c.revision,
         )
     )
+    other = runs.alias("other")
+    latest = (
+        select(func.max(other.c.revision))
+        .where(
+            other.c.project_id == project,
+            other.c.change_event_id == runs.c.change_event_id,
+        )
+        .scalar_subquery()
+    )
     jobs = conn.execute(
         select(runs)
         .where(
             runs.c.project_id == project,
             runs.c.change_event_id.in_(relevant),
-            runs.c.revision == 1,
+            runs.c.revision == latest,
         )
         .with_for_update()
     ).all()

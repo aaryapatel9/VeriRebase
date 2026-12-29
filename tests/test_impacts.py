@@ -233,6 +233,58 @@ def test_reclaim(api):
     assert c.get("/v1/jobs/" + job).json()["state"] == "completed"
 
 
+def test_refresh_latest_fences_previous_lease(api):
+    c, e, _ = api
+    source, ref = register(c)
+    receipt = deliver(c, e, [ref], late=True)
+    event, job, _ = revise(c, e, source)
+    assert not results(c, e, job)
+    latest = c.post("/v1/analysis/jobs", json={"change_event_id": event}).json()[
+        "job_id"
+    ]
+    stale = reserve(e, latest)
+    finish(e, stale, [], {"truncated": False, "unresolved_answers": 1})
+    process_answer(e, job_id=receipt["job_id"], provider=Fixture())
+    current = reserve(e, latest)
+    assert stale["attempts"] == current["attempts"]
+    finish(e, stale, [], {"error_code": "STALE"})
+    assert c.get("/v1/jobs/" + latest).json()["state"] == "running"
+    assert not reserve(e, job)
+
+
+def test_bounded_work(api, monkeypatch):
+    c, e, _ = api
+    source, ref = register(c)
+    for _ in range(2):
+        deliver(c, e, [ref])
+    _, job, _ = revise(c, e, source)
+    monkeypatch.setattr("apps.worker.impacts.MAX_CANDIDATES", 1)
+    assert len(results(c, e, job)) == 1
+    status = c.get("/v1/jobs/" + job).json()
+    assert status["state"] == "partial" and status["result"]["truncated"]
+    assert status["result"]["candidates"] == 2
+
+
+def test_worker_retry_limit(api, monkeypatch):
+    c, e, _ = api
+    source, ref = register(c)
+    deliver(c, e, [ref])
+    _, job, _ = revise(c, e, source)
+
+    def fault(*args, **kwargs):
+        raise RuntimeError("sensitive content")
+
+    monkeypatch.setattr("apps.worker.impacts.analyze", fault)
+    for state in ("queued", "queued", "failed"):
+        assert process_impact(e, job_id=job)
+        status = c.get("/v1/jobs/" + job)
+        assert status.json()["state"] == state and "sensitive" not in status.text
+        assert not process_impact(e, job_id=job)
+        with e.begin() as conn:
+            conn.execute(runs.update().where(runs.c.id == job).values(lease_until=None))
+    assert not process_impact(e, job_id=job)
+
+
 def test_broker_retry(api):
     c, e, _ = api
     source, ref = register(c)

@@ -81,7 +81,7 @@ def grouped(conn, table, field, ids, project):
     return result
 
 
-def candidates(conn, job, event, new, withdrawn):
+def candidates(conn, job, event, new, withdrawn) -> tuple:
     project = job["project_id"]
     source = event["source_id"]
     old = event["old_version_id"]
@@ -475,6 +475,7 @@ def finish(db, job, rows, summary, retry=False):
                 runs.c.project_id == job["project_id"],
                 runs.c.state == "running",
                 runs.c.attempts == job["attempts"],
+                runs.c.lease_until == job["lease_until"],
             )
             .with_for_update()
         )

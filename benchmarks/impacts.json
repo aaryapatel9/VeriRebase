@@ -1,0 +1,220 @@
+[
+  {
+    "name": "retro",
+    "gold": "correction_required",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days."
+  },
+  {
+    "name": "later",
+    "gold": "historically_valid",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "intent": "prospective_update",
+    "effective": "2025-07-01"
+  },
+  {
+    "name": "late-ingestion",
+    "gold": "outdated",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "intent": "prospective_update"
+  },
+  {
+    "name": "current",
+    "gold": "outdated",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "intent": "prospective_update",
+    "scope": {
+      "intent": "current"
+    },
+    "effective": "2025-06-10"
+  },
+  {
+    "name": "as-of",
+    "gold": "historically_valid",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "intent": "prospective_update",
+    "scope": {
+      "as_of": "2024-05-01"
+    },
+    "effective": "2025-02-01"
+  },
+  {
+    "name": "unknown-time",
+    "gold": "needs_review",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "effective": null
+  },
+  {
+    "name": "unknown-intent",
+    "gold": "needs_review",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "intent": "unknown"
+  },
+  {
+    "name": "missing-rank",
+    "gold": "needs_review",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "rank": null
+  },
+  {
+    "name": "conflict",
+    "gold": "needs_review",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "other": 1
+  },
+  {
+    "name": "stronger",
+    "gold": "valid",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "other": 1,
+    "rank": 2
+  },
+  {
+    "name": "weaker",
+    "gold": "correction_required",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "rank": 1,
+    "other": 2
+  },
+  {
+    "name": "removed",
+    "gold": "unsupported",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": null
+  },
+  {
+    "name": "backup",
+    "gold": "valid",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": null,
+    "other": 2
+  },
+  {
+    "name": "mismatch",
+    "gold": "needs_review",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "region": "US",
+    "scope": {
+      "region": "UK"
+    }
+  },
+  {
+    "name": "scoped",
+    "gold": "correction_required",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "region": "US",
+    "scope": {
+      "region": "US"
+    }
+  },
+  {
+    "name": "question",
+    "gold": "needs_review",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "question": "What was the rule in 2024?"
+  },
+  {
+    "name": "uncertain-original",
+    "gold": "needs_review",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "verified": false
+  },
+  {
+    "name": "document",
+    "gold": "correction_required",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "document": true
+  },
+  {
+    "name": "document-unchanged",
+    "gold": "valid",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 30 days.",
+    "document": true
+  },
+  {
+    "name": "price",
+    "gold": "correction_required",
+    "claim": "A trial lasts 14 days.",
+    "new": "A trial lasts 7 days."
+  },
+  {
+    "name": "negation",
+    "gold": "correction_required",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are not accepted within 30 days."
+  },
+  {
+    "name": "semantic",
+    "gold": "valid",
+    "claim": "Shipping is free.",
+    "new": "There is no shipping fee."
+  },
+  {
+    "name": "location",
+    "gold": "correction_required",
+    "claim": "The office is in Paris.",
+    "new": "The office is in London."
+  },
+  {
+    "name": "irrelevant-edit",
+    "gold": "valid",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 30 days."
+  },
+  {
+    "name": "moved",
+    "gold": "valid",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 30 days."
+  },
+  {
+    "name": "unchanged-limit",
+    "gold": "valid",
+    "claim": "Keep the receipt.",
+    "new": "Keep the receipt."
+  },
+  {
+    "name": "unrelated-faq",
+    "gold": "valid",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 30 days.",
+    "linked": false
+  },
+  {
+    "name": "unrelated-warranty",
+    "gold": "valid",
+    "claim": "The warranty is two years.",
+    "new": "The warranty is two years.",
+    "linked": false
+  },
+  {
+    "name": "unrelated-shipping",
+    "gold": "valid",
+    "claim": "Orders ship on Monday.",
+    "new": "Orders ship on Monday.",
+    "linked": false
+  },
+  {
+    "name": "future-date",
+    "gold": "needs_review",
+    "claim": "Refund requests are accepted within 30 days.",
+    "new": "Refund requests are accepted within 15 days.",
+    "effective": "2025-07-01"
+  }
+]
