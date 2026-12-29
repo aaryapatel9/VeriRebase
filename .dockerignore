@@ -7,3 +7,5 @@ apps/dashboard
 **/__pycache__
 .*_cache
 .models
+**/build
+**/*.egg-info

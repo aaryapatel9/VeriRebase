@@ -17,10 +17,11 @@ dependencies = [
 dev = ["pytest", "ruff", "mypy"]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = [".","packages/python-sdk/src"]
 testpaths = ["tests"]
 
 [tool.mypy]
+exclude = ["^packages/python-sdk/build/"]
 ignore_missing_imports = true
 explicit_package_bases = true
 
