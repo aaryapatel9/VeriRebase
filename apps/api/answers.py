@@ -8,8 +8,10 @@ from sqlalchemy import or_, select
 
 from apps.api import main
 from apps.api.db import uid
+from apps.worker.outbox import notify
 from migrations.schema_001 import sources, versions
 from migrations.schema_002 import analysis, answers, chunks, claims, evidence, refs
+from migrations.schema_004 import withdrawals
 
 routes = APIRouter(prefix="/v1")
 Identifier = Annotated[str, Field(min_length=1, max_length=200, pattern=r"\S")]
@@ -100,6 +102,12 @@ def track(
         )
         for ref in body.sources:
             version = main.find(conn, versions, project, ref.version_id)
+            if conn.scalar(
+                select(withdrawals.c.id).filter_by(
+                    project_id=project, version_id=version["id"]
+                )
+            ):
+                raise HTTPException(422, "WITHDRAWN_VERSION")
             if (
                 ref.chunk_id
                 and main.find(conn, chunks, project, ref.chunk_id)["version_id"]
@@ -124,6 +132,7 @@ def track(
                 attempts=0,
             )
         )
+        notify(conn, project, "answer", job)
         return {"answer_id": identifier, "job_id": job, "status": status}
 
     return main.write(request, body, idempotency_key, insert)

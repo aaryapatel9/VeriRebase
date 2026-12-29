@@ -7,7 +7,7 @@ from sqlalchemy import create_engine
 
 from apps.api import main
 from apps.api.db import issue_key
-from migrations.schema_003 import metadata
+from migrations.schema_004 import metadata
 
 
 @pytest.fixture(autouse=True)
