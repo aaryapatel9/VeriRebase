@@ -45,6 +45,11 @@ services:
       VR_LLM_KEY: ${VR_LLM_KEY:-}
       VR_FIXTURE: ${VR_FIXTURE:-0}
       VR_TOP_K: ${VR_TOP_K:-10}
+      VR_CHANGE_LLM: ${VR_CHANGE_LLM:-0}
+      VR_CHANGE_ALIGNMENT: ${VR_CHANGE_ALIGNMENT:-0.30}
+      VR_CHANGE_AMBIGUITY: ${VR_CHANGE_AMBIGUITY:-0.045}
+      VR_CHANGE_ENTAILMENT: ${VR_CHANGE_ENTAILMENT:-0.91}
+      VR_CHANGE_CONTRADICTION: ${VR_CHANGE_CONTRADICTION:-0.85}
     command: celery -A apps.worker.tasks worker -B --concurrency=2 --loglevel=WARNING
     depends_on:
       api: {condition: service_healthy}

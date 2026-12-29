@@ -15,6 +15,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from apps.api.db import broker, digest, engine, uid
 from migrations.schema_001 import jobs, keys, projects, requests, sources, versions
 from migrations.schema_002 import analysis, chunks
+from migrations.schema_003 import events, passages
 from packages.core.passages import split_version
 
 app = FastAPI(title="VeriRebase", version="0.1.0-dev")
@@ -260,6 +261,19 @@ def submit(
                     state="queued",
                 )
             )
+            conn.execute(
+                events.insert().values(
+                    id=job,
+                    project_id=project,
+                    source_id=source_id,
+                    old_version_id=old,
+                    new_version_id=version,
+                    type="revision",
+                    status="queued",
+                    attempts=0,
+                    backfill=False,
+                )
+            )
             result["job_id"] = job
         return result
 
@@ -330,6 +344,51 @@ def history(
             versions.c.source_id == str(source_id), versions.c.project_id == project
         )
         return page(conn, query, versions.c.revision, cursor, limit)
+
+
+@app.get("/v1/sources/{source_id}/changes")
+def changes(
+    request: Request,
+    source_id: UUID,
+    revision: int | None = Query(None, ge=2, le=2147483647),
+    cursor: int | None = Query(None, ge=1, le=2147483647),
+    limit: int = Query(5, ge=1, le=20),
+    offset: int = Query(0, ge=0, le=10000),
+):
+    """Newest revision pairs first. Use revision and offset to page a single large pair."""
+    with engine.connect() as conn:
+        project = authorize(conn, request)
+        find(conn, sources, project, source_id)
+        query = (
+            select(events, versions.c.revision)
+            .join(versions, events.c.new_version_id == versions.c.id)
+            .where(
+                events.c.project_id == project,
+                events.c.source_id == str(source_id),
+                versions.c.project_id == project,
+            )
+        )
+        if revision is not None:
+            query = query.where(versions.c.revision == revision)
+        result = page(conn, query, versions.c.revision, cursor, limit)
+        for event in result["items"]:
+            rows = (
+                conn.execute(
+                    select(passages)
+                    .where(
+                        passages.c.change_event_id == event["id"],
+                        passages.c.project_id == project,
+                        passages.c.ordinal >= offset,
+                    )
+                    .order_by(passages.c.ordinal)
+                    .limit(101)
+                )
+                .mappings()
+                .all()
+            )
+            event["passages"] = [dict(r) for r in rows[:100]]
+            event["next_offset"] = offset + 100 if len(rows) > 100 else None
+        return result
 
 
 @app.get("/v1/jobs/{job_id}")
