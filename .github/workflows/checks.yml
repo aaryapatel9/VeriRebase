@@ -1,0 +1,24 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --python 3.12
+      - run: uv run --frozen ruff check . && uv run --frozen ruff format --check .
+      - run: uv run --frozen mypy apps/api apps/worker packages
+      - run: uv run --frozen pytest
+      - run: python setup_local.py && docker compose up --build -d --wait
+      - run: python demo.py
+      - run: docker compose exec -T dashboard npm run check
+      - run: docker compose exec -T postgres createdb -U verirebase verify_sources
+      - run: docker compose exec -T api sh -c 'export DATABASE_URL="${DATABASE_URL%/*}/verify_sources"; alembic upgrade head && TEST_DATABASE_URL="$DATABASE_URL" pytest'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm --prefix apps/dashboard ci
+      - run: TEST_KEY="$(docker compose exec -T api python -m apps.api.db browser-test)" BROWSER_CHANNEL=chrome node apps/dashboard/smoke.mjs

@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #172939;
+  background: #f5f7fa;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+header,
+strong,
+button,
+.row,
+b,
+h3,
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  background: #112536;
+  color: #b6c9d2;
+  padding: 18px 5%;
+  gap: 22px;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -0.8px;
+  color: white;
+}
+strong svg,
+.empty svg {
+  color: #30c7a4;
+}
+header button,
+.item svg:last-child {
+  margin-left: auto;
+}
+main {
+  max-width: 1210px;
+  width: 90%;
+  margin: 42px auto;
+}
+.row {
+  justify-content: space-between;
+}
+h1,
+h2 {
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+h3 {
+  margin: 32px 0 14px;
+  font-size: 15px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 8px;
+  padding: 10px 14px;
+  border: 1px solid #dbe2e8;
+  background: white;
+}
+button {
+  cursor: pointer;
+  background: #087968;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  flex-shrink: 0;
+}
+button:hover {
+  filter: brightness(1.12);
+}
+button:disabled {
+  opacity: 0.6;
+}
+button svg,
+b svg,
+h3 svg,
+.search svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.plain,
+.item {
+  background: transparent;
+  color: inherit;
+}
+section,
+.gate form {
+  background: white;
+  box-shadow: 0 3px 12px #17293908;
+  border: 1px solid #dbe2e8;
+  border-radius: 15px;
+}
+section {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  min-height: 520px;
+  margin-top: 22px;
+}
+aside {
+  padding: 20px;
+  border-right: 1px solid #e4e8ed;
+  min-width: 0;
+}
+article {
+  padding: 32px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.item {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.item:hover,
+.selected,
+.diff,
+em {
+  background: #e6f6f1;
+  color: #066856;
+}
+small,
+time,
+p {
+  color: #617184;
+  font-weight: 400;
+}
+small {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+}
+label {
+  display: block;
+  font-weight: 500;
+  margin: 17px 0;
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 400;
+}
+textarea,
+pre {
+  font: 14px/1.65 monospace;
+}
+textarea {
+  min-height: 145px;
+  resize: vertical;
+}
+.search {
+  position: relative;
+}
+.search input {
+  padding-left: 36px;
+  margin: 0;
+}
+.search svg {
+  position: absolute;
+  left: 10px;
+  color: #7a8996;
+}
+details {
+  border-top: 1px solid #e4e8ed;
+  padding: 18px 0;
+}
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+em {
+  font: 600 12px system-ui;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-left: 8px;
+}
+time {
+  float: right;
+  font-size: 13px;
+}
+pre,
+.diff {
+  padding: 16px;
+  border-radius: 9px;
+  white-space: pre-wrap;
+}
+pre {
+  background: #f5f7fa;
+}
+.diff {
+  margin-top: 22px;
+}
+del,
+ins {
+  display: block;
+}
+del,
+[role="alert"] {
+  color: #b33943;
+}
+.empty {
+  text-align: center;
+  margin: 100px auto;
+}
+.gate {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 12% 14%, #15534f, transparent 49%),
+    linear-gradient(125deg, #0c2232, #122f47);
+}
+.gate form {
+  width: min(92%, 435px);
+  padding: 38px;
+  box-shadow: 0 20px 70px #07182855;
+}
+.gate strong {
+  color: #102c3f;
+  margin-bottom: 36px;
+}
+.gate h1 {
+  font-size: 27px;
+}
+.gate label {
+  margin-top: 26px;
+}
+.gate button {
+  width: 100%;
+  justify-content: center;
+  padding: 13px;
+  margin-bottom: 18px;
+}
+.gate small {
+  text-align: center;
+}
+@media (max-width: 740px) {
+  section {
+    display: block;
+  }
+  aside {
+    border-right: 0;
+    border-bottom: 1px solid #ddd;
+  }
+  article,
+  aside {
+    padding: 16px;
+  }
+  header {
+    font-size: 0;
+    gap: 0;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  time {
+    float: none;
+    display: block;
+    margin-top: 8px;
+  }
+}

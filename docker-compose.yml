@@ -1,0 +1,61 @@
+x-python: &python
+  build: .
+  environment: &backend
+    DATABASE_URL: postgresql+psycopg://verirebase:${POSTGRES_PASSWORD:?run python setup_local.py}@postgres/verirebase
+    REDIS_URL: redis://redis:6379/0
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: verirebase
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","verirebase"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    <<: *python
+    environment:
+      <<: *backend
+      LOCAL_KEY: ${LOCAL_KEY:?run python setup_local.py}
+    command: sh -c "alembic upgrade head && python -m apps.api.db local --bootstrap && exec uvicorn apps.api.main:app --host 0.0.0.0"
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://localhost:8000/v1/health/ready')"]
+      interval: 5s
+      retries: 20
+  worker:
+    <<: *python
+    command: celery -A apps.worker.tasks worker -B --concurrency=2 --loglevel=WARNING
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL","celery -A apps.worker.tasks inspect ping -d celery@$$HOSTNAME --timeout 4"]
+      interval: 20s
+      timeout: 10s
+      retries: 6
+  dashboard:
+    build: apps/dashboard
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      retries: 10
+volumes:
+  pgdata:

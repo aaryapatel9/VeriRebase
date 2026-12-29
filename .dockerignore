@@ -1,0 +1,8 @@
+.env
+.git
+.venv
+apps/dashboard
+*.db
+*.md
+**/__pycache__
+.*_cache

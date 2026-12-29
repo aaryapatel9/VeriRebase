@@ -1,0 +1,53 @@
+# VeriRebase
+
+VeriRebase tracks how knowledge sources change after an AI application delivers an answer. The first working milestone is a source registry with immutable revision history and background text comparisons.
+
+**Experimental · M0–M1.** Answer ingestion, claim verification, correction review and webhook delivery are planned. A numeric change alone cannot tell you whether an earlier answer was wrong.
+
+## Try it locally
+
+Install Docker with Compose and Python 3.11 or later. On Windows use Docker Desktop in Linux container mode. From the repository root run
+
+```sh
+python setup_local.py
+docker compose up --build -d --wait
+python demo.py
+```
+
+Run setup once. It generates random credentials in the ignored `.env` file and refuses to overwrite it. Open [the dashboard](http://127.0.0.1:3000), enter the value of `LOCAL_KEY` from that file and select **Refund policy**. Expand v1 to compare the original 30 days with the revised 15 days. Use **New revision** to submit another change and watch the comparison complete. The demo can be repeated to verify persistence.
+
+[API reference](http://127.0.0.1:8000/docs) · [Readiness](http://127.0.0.1:8000/v1/health/ready)
+
+Stop with `docker compose down`. The PostgreSQL volume persists. Keep the original credentials for subsequent runs. Use `docker compose up -d --wait` to resume.
+
+## Integration
+
+Send `Authorization: Bearer <project key>` on data requests. Issue a key for another project with `docker compose exec api python -m apps.api.db my-project`. Append `--read-only` for a reader. Store the printed token securely.
+
+| Request | Result |
+| --- | --- |
+| POST /v1/sources | Register a unique external_id, title, content and optional metadata |
+| GET /v1/sources | Project documents and their current revision numbers |
+| POST /v1/sources/{id}/versions | Submit content and expected_previous_version_id with a complete metadata snapshot |
+| GET /v1/sources/{id}/versions | Newest first, including raw and normalized text |
+| GET /v1/jobs/{id} | Queued, completed or failed comparison with the exact version pair |
+
+List endpoints accept `limit` and the prior response's `next_cursor` as `cursor`. Choose a fresh `Idempotency-Key` for each logical write and reuse it on retries. A stale version or changed payload under the same key returns 409. See [demo.py](demo.py) for a complete request sequence.
+
+## Design
+
+FastAPI authenticates each request against a hashed, project-scoped key. The PostgreSQL transaction locks the project while checking the request fingerprint, inserting a revision and recording its comparison job. This intentionally serializes writes per project. Alembic runs at API startup.
+
+The jobs table doubles as a durable work queue. Celery Beat periodically sends a wake-up through Redis. A worker locks the next queued row with SKIP LOCKED, computes a bounded local comparison and commits the result in the same transaction. A lost wake-up is recovered on the next tick. Run a single scheduler. Detector failures become failed jobs. Longer inference tasks will need leases and retries.
+
+Text is normalized to Unicode NFC with LF line endings. The baseline compares multisets of whitespace-normalized lines and decimal tokens. It ignores line order and can miss meaning changes, including swapped amounts. The 20 original synthetic cases in [benchmarks](benchmarks/seed.json) are regression fixtures only. No model or external provider is used.
+
+## Roadmap
+
+1. **M0–M1** Local stack, project keys, source revisions, worker and source dashboard.
+2. **M2** Python SDK, delivered answers, exact claim spans and evidence links.
+3. **M3–M4** Semantic change detection, reverse lookup, temporal applicability, uncertainty and measured evaluation.
+4. **M5–M6** Verified correction drafts, reviewer sessions, signed delivery and end-to-end dashboard.
+5. **M7** Held-out evaluation, security review and release validation.
+
+See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Licensing is pending owner review.
