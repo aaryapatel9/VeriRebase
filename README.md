@@ -2,7 +2,7 @@
 
 VeriRebase records delivered AI answers, extracts claims and links them to passages from the exact source revisions used during generation. Inspect historical quotes, coverage and source edits in a local dashboard.
 
-**Experimental · M2.** [Run the Python SDK and RAG example](docs/answers.md) with offline fixtures or a local CPU model stack. Retrospective impact analysis, correction review and webhook delivery remain on the roadmap.
+**Experimental · M3.** [Compare source revisions](docs/changes.md) to inspect moved passages, changed facts, metadata and uncertain matches. [Run the Python SDK and RAG example](docs/answers.md) with offline fixtures or a local CPU model stack. Retrospective impact analysis, correction review and webhook delivery remain on the roadmap.
 
 ## Try it locally
 
@@ -30,6 +30,7 @@ Send `Authorization: Bearer <project key>` on data requests. Issue a key for ano
 | GET /v1/sources | Project documents and their current revision numbers |
 | POST /v1/sources/{id}/versions | Submit content and expected_previous_version_id with a complete metadata snapshot |
 | GET /v1/sources/{id}/versions | Newest first, including raw and normalized text |
+| GET /v1/sources/{id}/changes | Saved revision pairs, exact passage excerpts, signals and rationales |
 | GET /v1/sources/{id}/versions/{version_id}/chunks | Version-specific passages and Unicode offsets |
 | POST /v1/answers | Record a delivery and queue claim extraction |
 | GET /v1/answers | Search and filter recorded answers |
@@ -43,16 +44,17 @@ List endpoints accept `limit` and the prior response's `next_cursor` as `cursor`
 
 FastAPI authenticates each request against a hashed, project-scoped key. The PostgreSQL transaction locks the project while checking the request fingerprint, inserting a revision and recording its comparison job. This intentionally serializes writes per project. Alembic runs at API startup.
 
-Celery Beat periodically sends a wake-up through Redis. A worker locks the next queued source job with SKIP LOCKED, computes a bounded local comparison and commits the result in the same transaction. A lost wake-up is recovered on the next tick. Run a single scheduler. Answer jobs use expiring leases and bounded retries so inference can run outside database transactions.
+Celery Beat periodically sends a wake-up through Redis. A worker leases a revision pair or delivered answer, performs inference outside the transaction, then publishes the results atomically. A lost wake-up is recovered on the next tick. Run a single scheduler.
 
-Source text is normalized to Unicode NFC with LF line endings. The baseline compares multisets of whitespace-normalized lines and decimal tokens. It ignores line order and can miss meaning changes, including swapped amounts. The 20 original synthetic cases in [benchmarks](benchmarks/seed.json) are regression fixtures only.
+Source text is normalized to Unicode NFC with LF line endings. Passage alignment uses fingerprints, section context, lexical matching and optional local inference. The [seed evaluation](benchmarks/README.md) compares three methods on 31 examples, including four historical edits from this repository.
 
 ## Roadmap
 
 1. **M0–M1** Local stack, project keys, source revisions, worker and source dashboard.
 2. **M2** Python SDK, delivered answers, exact claim spans and evidence links.
-3. **M3–M4** Semantic change detection, reverse lookup, temporal applicability, uncertainty and measured evaluation.
-4. **M5–M6** Verified correction drafts, reviewer sessions, signed delivery and end-to-end dashboard.
-5. **M7** Held-out evaluation, security review and release validation.
+3. **M3** Passage alignment, semantic change detection and seed evaluation.
+4. **M4** Reverse lookup, temporal applicability and claim revalidation.
+5. **M5–M6** Verified correction drafts, reviewer sessions, signed delivery and end-to-end dashboard.
+6. **M7** Held-out evaluation, security review and release validation.
 
 See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Licensing is pending owner review.
