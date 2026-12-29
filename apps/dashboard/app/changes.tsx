@@ -119,10 +119,12 @@ export default function Changes({
   token,
   source,
   latest,
+  inspect,
 }: {
   token: string;
   source: string;
   latest: number;
+  inspect: (revision: number) => void;
 }) {
   const [revision, choose] = useState(latest),
     [offset, setOffset] = useState(0),
@@ -211,6 +213,7 @@ export default function Changes({
               </span>
             ))}
           </div>
+          <button onClick={() => inspect(revision)}>Inspect impact</button>
           <small>
             {summary.algorithm} · {summary.nli_pairs} NLI pairs ·{" "}
             {summary.llm_calls} LLM calls

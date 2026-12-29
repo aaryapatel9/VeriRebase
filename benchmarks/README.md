@@ -1,4 +1,25 @@
-# M3 change detection seed evaluation
+# M4 impact evaluation
+
+The [CPU report](reports/m4.json) scores [30 hand-labeled development examples](impacts.json) with prealigned claims and passages. These examples exercise selection and verdict policy directly. They assume the supplied links and alignments and omit extraction, database access and queue latency. Use the [SDK demo](../docs/impacts.md) for the running system.
+
+Run `python -m packages.evaluation.impacts --models .models --output .pytest_cache/impact.json` after [local model setup](../docs/answers.md). Omit --models for offline baselines. The report contains predictions, per-verdict F1, confusion matrices, coverage and per-case timings. Model loading is excluded. CPU timings vary. No LLM judge or generation is used.
+
+Positive cases require an update or correction. Skipped cases predict valid. An abstention on a positive counts as a miss. All strategies use the same nine positives and 21 other cases.
+
+| Strategy | Selected | Positive F1 | Exact verdicts |
+| --- | ---: | ---: | ---: |
+| Check all with hybrid verifier | 30 | 1.000 | 29 |
+| Flag every document link | 27 | 0.500 | 10 |
+| Flag differing text | 23 | 0.563 | 14 |
+| Flag cosine below 0.85 or removal | 4 | 0.154 | 9 |
+| Selected pairs with NLI only | 24 | 0.621 | 16 |
+| Rules without NLI | 24 | 0.875 | 27 |
+| Treat contradictions as corrections without temporal checks | 24 | 0.621 | 16 |
+| Hybrid | 24 | 1.000 | 29 |
+
+Hybrid retained all nine positives with zero false positives and 20% fewer evaluations than checking all. Both made three NLI calls. Nine hybrid predictions requested review, including a valid paraphrase in the semantic case. These small synthetic examples cannot establish held-out performance.
+
+## M3 change detection seed evaluation
 
 The [measured run](reports/m3.json) compares 31 revision pairs on CPU. It records every prediction, execution environment, algorithm commit, lockfile hash, dataset hash and exact model revisions. This is a small development set with no independent human adjudication. It cannot establish held-out accuracy or performance on delivered answers.
 

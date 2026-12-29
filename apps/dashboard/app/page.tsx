@@ -2,6 +2,7 @@
 import { useState, FormEvent } from "react";
 import Changes from "./changes";
 import Answers from "./answers";
+import Impacts from "./impacts";
 import {
   GitFork,
   Plus,
@@ -20,6 +21,8 @@ type Source = {
   id: string;
   title: string;
   external_id: string;
+  authority_rank: number | null;
+  withdrawn: boolean;
   revision: number;
 };
 type Version = {
@@ -44,7 +47,11 @@ const logo = (
   </strong>
 );
 export default function Home() {
-  const [showAnswers, setShowAnswers] = useState(false);
+  const [tab, setTab] = useState("sources");
+  const [initial, focusChange] = useState<{
+    source: string;
+    revision: number;
+  }>();
   const [key, setKey] = useState(""),
     [list, setList] = useState<Source[]>([]),
     [source, select] = useState<Source>(),
@@ -112,6 +119,13 @@ export default function Home() {
         key,
         {
           ...fields,
+          ...(!editing
+            ? {
+                authority_rank: fields.authority_rank
+                  ? Number(fields.authority_rank)
+                  : null,
+              }
+            : {}),
           effective_from: fields.effective_from
             ? new Date(String(fields.effective_from)).toISOString()
             : null,
@@ -158,24 +172,26 @@ export default function Home() {
       <header>
         {logo}
         <nav>
-          <button
-            aria-pressed={!showAnswers}
-            onClick={() => setShowAnswers(false)}
-          >
-            Sources
-          </button>
-          <button
-            aria-pressed={showAnswers}
-            onClick={() => setShowAnswers(true)}
-          >
-            Answers
-          </button>
+          {["Sources", "Answers", "Impacts"].map((name) => (
+            <button
+              key={name}
+              aria-pressed={tab === name.toLowerCase()}
+              onClick={() => {
+                focusChange(undefined);
+                setTab(name.toLowerCase());
+              }}
+            >
+              {name}
+            </button>
+          ))}
         </nav>
         <button className="plain" onClick={() => location.reload()}>
           <LogOut /> Disconnect
         </button>
       </header>
-      {showAnswers ? (
+      {tab === "impacts" ? (
+        <Impacts token={key} sources={list} initial={initial} />
+      ) : tab === "answers" ? (
         <Answers token={key} />
       ) : (
         <main>
@@ -258,6 +274,16 @@ export default function Home() {
                         External ID
                         <input name="external_id" maxLength={200} required />
                       </label>
+                      <label>
+                        Authority rank (1 is highest)
+                        <input
+                          name="authority_rank"
+                          type="number"
+                          min={1}
+                          max={1000}
+                          placeholder="Unknown"
+                        />
+                      </label>
                     </>
                   )}
                   <label>
@@ -322,13 +348,21 @@ export default function Home() {
                       <Plus /> New revision
                     </button>
                   </div>
-                  <small>{source.external_id}</small>
+                  <small>
+                    {source.external_id} · Authority{" "}
+                    {source.authority_rank ?? "unknown"}{" "}
+                    {source.withdrawn && "· Withdrawn"}
+                  </small>
                   {versions.length > 1 && (
                     <Changes
                       key={versions[0].id}
                       token={key}
                       source={source.id}
                       latest={versions[0].revision}
+                      inspect={(revision) => {
+                        focusChange({ source: source.id, revision });
+                        setTab("impacts");
+                      }}
                     />
                   )}
                   <h3>

@@ -13,9 +13,11 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from apps.api.db import broker, digest, engine, uid
+from apps.worker.outbox import notify
 from migrations.schema_001 import jobs, keys, projects, requests, sources, versions
 from migrations.schema_002 import analysis, chunks
 from migrations.schema_003 import events, passages
+from migrations.schema_004 import authority, runs, withdrawals
 from packages.core.passages import split_version
 
 app = FastAPI(title="VeriRebase", version="0.1.0-dev")
@@ -62,7 +64,7 @@ def live():
 @app.get("/v1/health/ready")
 def ready():
     with engine.connect() as conn:
-        conn.execute(select(jobs.c.id).limit(1))
+        conn.execute(select(runs.c.id).limit(1))
     if broker:
         try:
             Redis.from_url(broker, socket_connect_timeout=2, socket_timeout=2).ping()
@@ -95,12 +97,19 @@ class Document(BaseModel):
 
 
 class Register(Document):
+    authority_rank: int | None = Field(
+        None, ge=1, le=1000, exclude_if=lambda x: x is None
+    )
     title: str = Field(min_length=1, max_length=200)
     external_id: str = Field(min_length=1, max_length=200)
 
 
 class Revision(Document):
     expected_previous_version_id: UUID
+
+
+class Withdrawal(Revision):
+    content: Literal["[Source withdrawn]"] = "[Source withdrawn]"
 
 
 def authorize(conn, request, scope="read"):
@@ -193,6 +202,15 @@ def submit(
                     current_version_id=version,
                 )
             )
+            if body.authority_rank is not None:
+                conn.execute(
+                    authority.insert().values(
+                        id=uid(),
+                        project_id=project,
+                        source_id=source_id,
+                        rank=body.authority_rank,
+                    )
+                )
         else:
             source = find(conn, sources, project, source_id)
             old = source["current_version_id"]
@@ -202,7 +220,19 @@ def submit(
             prior = dict(current)
             if prior["effective_from"] and not prior["effective_from"].tzinfo:
                 prior["effective_from"] = prior["effective_from"].replace(tzinfo=UTC)
-            if all(prior[k] == v for k, v in values.items()):
+            withdrawn = bool(
+                conn.scalar(
+                    select(withdrawals.c.id).filter_by(
+                        project_id=project, version_id=old
+                    )
+                )
+            )
+            if isinstance(body, Withdrawal):
+                values["scope"] = prior["scope"]
+                values["content_type"] = prior["content_type"]
+            if withdrawn == isinstance(body, Withdrawal) and all(
+                prior[k] == v for k, v in values.items()
+            ):
                 return {
                     "source_id": source_id,
                     "version_id": old,
@@ -251,6 +281,15 @@ def submit(
             ),
         )
         if job:
+            if isinstance(body, Withdrawal):
+                conn.execute(
+                    withdrawals.insert().values(
+                        id=uid(),
+                        project_id=project,
+                        source_id=source_id,
+                        version_id=version,
+                    )
+                )
             conn.execute(
                 jobs.insert().values(
                     id=job,
@@ -274,6 +313,7 @@ def submit(
                     backfill=False,
                 )
             )
+            notify(conn, project, "change", job)
             result["job_id"] = job
         return result
 
@@ -294,6 +334,16 @@ def revise(
     request: Request,
     source_id: UUID,
     body: Revision,
+    idempotency_key: str | None = Header(None, min_length=1, max_length=128),
+):
+    return submit(request, body, idempotency_key, str(source_id))
+
+
+@app.post("/v1/sources/{source_id}/withdraw", status_code=202)
+def withdraw(
+    request: Request,
+    source_id: UUID,
+    body: Withdrawal,
     idempotency_key: str | None = Header(None, min_length=1, max_length=128),
 ):
     return submit(request, body, idempotency_key, str(source_id))
@@ -323,8 +373,15 @@ def listing(
     with engine.connect() as conn:
         project = authorize(conn, request)
         query = (
-            select(sources, versions.c.revision)
+            select(
+                sources,
+                versions.c.revision,
+                authority.c.rank.label("authority_rank"),
+                withdrawals.c.id.is_not(None).label("withdrawn"),
+            )
             .join(versions, sources.c.current_version_id == versions.c.id)
+            .outerjoin(authority, sources.c.id == authority.c.source_id)
+            .outerjoin(withdrawals, versions.c.id == withdrawals.c.version_id)
             .where(sources.c.project_id == project, versions.c.project_id == project)
         )
         return page(conn, query, sources.c.id, str(cursor) if cursor else None, limit)
@@ -340,8 +397,12 @@ def history(
     with engine.connect() as conn:
         project = authorize(conn, request)
         find(conn, sources, project, source_id)
-        query = select(versions).where(
-            versions.c.source_id == str(source_id), versions.c.project_id == project
+        query = (
+            select(versions, withdrawals.c.id.is_not(None).label("withdrawn"))
+            .outerjoin(withdrawals, versions.c.id == withdrawals.c.version_id)
+            .where(
+                versions.c.source_id == str(source_id), versions.c.project_id == project
+            )
         )
         return page(conn, query, versions.c.revision, cursor, limit)
 
@@ -372,6 +433,12 @@ def changes(
             query = query.where(versions.c.revision == revision)
         result = page(conn, query, versions.c.revision, cursor, limit)
         for event in result["items"]:
+            event["impact_job_id"] = conn.scalar(
+                select(runs.c.id)
+                .filter_by(project_id=project, change_event_id=event["id"])
+                .order_by(runs.c.revision.desc())
+                .limit(1)
+            )
             rows = (
                 conn.execute(
                     select(passages)
@@ -395,6 +462,13 @@ def changes(
 def status(request: Request, job_id: UUID):
     with engine.connect() as conn:
         project = authorize(conn, request)
+        impact_job = (
+            conn.execute(select(runs).filter_by(project_id=project, id=str(job_id)))
+            .mappings()
+            .first()
+        )
+        if impact_job:
+            return dict(impact_job)
         answer_job = (
             conn.execute(
                 select(analysis).where(
@@ -408,5 +482,7 @@ def status(request: Request, job_id: UUID):
 
 
 from apps.api.answers import routes  # noqa: E402
+from apps.api.impacts import router as impact_routes  # noqa: E402
 
 app.include_router(routes)
+app.include_router(impact_routes)

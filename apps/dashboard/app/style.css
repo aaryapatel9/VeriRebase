@@ -299,7 +299,32 @@ blockquote {
   font-size: 14px;
   margin-bottom: 18px;
 }
+.impact-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.impact-filters label {
+  min-width: 0;
+}
+.impact-filters select {
+  height: 44px;
+}
+.impact-filters + .reference {
+  background: #e7eef4;
+  margin: 2px 0 16px;
+}
 @media (max-width: 740px) {
+  .impact-filters {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .impact-filters label {
+    margin: 8px 0;
+  }
+  nav button {
+    padding: 10px 6px;
+  }
   header {
     flex-wrap: wrap;
   }

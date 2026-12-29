@@ -7,6 +7,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import func, or_, select
 
 from apps.api.db import uid
+from apps.worker.outbox import late_claims, lock_project
 from migrations.schema_001 import versions
 from migrations.schema_002 import analysis, answers, chunks, claims, evidence, refs
 from packages.core.evidence import analyze
@@ -99,6 +100,7 @@ def inputs(db, job):
 
 def finish(db, job, items, meta, state):
     with db.begin() as conn:
+        lock_project(conn, job["project_id"])
         target = analysis.update().where(
             analysis.c.id == job["id"],
             analysis.c.project_id == job["project_id"],
@@ -139,6 +141,8 @@ def finish(db, job, items, meta, state):
             if "NO_REFERENCES" in meta.get("limitations", [])
             else state
         )
+        if items:
+            late_claims(conn, project, job["answer_id"])
         conn.execute(
             answers.update()
             .where(answers.c.id == job["answer_id"], answers.c.project_id == project)

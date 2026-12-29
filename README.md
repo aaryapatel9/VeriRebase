@@ -2,7 +2,7 @@
 
 VeriRebase records delivered AI answers, extracts claims and links them to passages from the exact source revisions used during generation. Inspect historical quotes, coverage and source edits in a local dashboard.
 
-**Experimental · M3.** [Compare source revisions](docs/changes.md) to inspect moved passages, changed facts, metadata and uncertain matches. [Run the Python SDK and RAG example](docs/answers.md) with offline fixtures or a local CPU model stack. Retrospective impact analysis, correction review and webhook delivery remain on the roadmap.
+**Experimental · M4.** [Inspect the impact of a change](docs/impacts.md) on past claims, including temporal verdicts, competing evidence and coverage gaps. [Compare source revisions](docs/changes.md) or [run the SDK example](docs/answers.md). Correction review and webhook delivery remain on the roadmap.
 
 ## Try it locally
 
@@ -36,7 +36,11 @@ Send `Authorization: Bearer <project key>` on data requests. Issue a key for ano
 | GET /v1/answers | Search and filter recorded answers |
 | GET /v1/answers/{id} | Exact response, references and tracking status |
 | GET /v1/answers/{id}/claims | Claim occurrences, evidence and verification scores |
-| GET /v1/jobs/{id} | Queued, completed or failed comparison with the exact version pair |
+| POST /v1/sources/{id}/withdraw | Record withdrawal while preserving revision history |
+| GET /v1/impacts | Filter by job, change event, answer, source or verdict |
+| GET /v1/impacts/{id} | Inspect rationale, evidence snapshot and scores |
+| POST /v1/analysis/jobs | Reanalyze a completed change_event_id |
+| GET /v1/jobs/{id} | Poll comparison, extraction or impact analysis and check coverage |
 
 List endpoints accept `limit` and the prior response's `next_cursor` as `cursor`. Choose a fresh `Idempotency-Key` for each logical write and reuse it on retries. A stale version or changed payload under the same key returns 409. See [demo.py](demo.py) for a complete request sequence.
 

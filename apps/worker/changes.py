@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import or_, select
 
 from apps.api.db import uid
+from apps.worker.outbox import lock_project, schedule
 from migrations.schema_001 import jobs, versions
 from migrations.schema_002 import chunks
 from migrations.schema_003 import events, passages
@@ -138,6 +139,7 @@ def publish(db, event, legacy, summary, rows):
         else "revision"
     )
     with db.begin() as conn:
+        lock_project(conn, project)
         changed = conn.execute(
             events.update()
             .where(
@@ -166,6 +168,8 @@ def publish(db, event, legacy, summary, rows):
                     for n, row in enumerate(rows)
                 ],
             )
+        if status == "completed":
+            summary["impact_job_id"] = schedule(conn, project, identifier)
         target = jobs.update().where(
             jobs.c.project_id == project, jobs.c.id == identifier
         )
@@ -183,6 +187,7 @@ def publish(db, event, legacy, summary, rows):
                     ),
                     "change_event_id": identifier,
                     "comparison": summary,
+                    "impact_job_id": summary.get("impact_job_id"),
                 },
             )
         )
