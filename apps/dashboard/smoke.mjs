@@ -80,6 +80,28 @@ try {
   await page.getByText("No matching answers.").waitFor();
   await page.getByLabel("Tracking status").selectOption("partial");
   await page.locator("blockquote").waitFor();
+  await click("Sources");
+  await page.getByLabel("Compare revisions").selectOption("2");
+  await click("Inspect impact");
+  await page.getByRole("heading", { name: "Impact explorer" }).waitFor();
+  await page
+    .getByText(/Analysis 1 · (completed|partial)/)
+    .waitFor({ timeout: 60000 });
+  await click("Reanalyze");
+  await page.getByText("Analysis 2 · partial").waitFor({ timeout: 60000 });
+  await page.getByLabel("Verdict").selectOption("needs_review");
+  await page.locator("article em", { hasText: "needs review" }).waitFor();
+  await page.getByRole("heading", { name: "Evidence at evaluation" }).waitFor();
+  assert.equal(
+    await page.locator("article blockquote").last().innerText(),
+    "Within 15 days.",
+  );
+  await page.getByLabel("Verdict").selectOption("outdated");
+  await page.getByText("No assessments match this selection.").waitFor();
+  await page.getByLabel("Verdict").selectOption("needs_review");
+  await page.getByRole("heading", { name: "Evidence at evaluation" }).waitFor();
+  if (process.env.VR_SCREENSHOT)
+    await page.screenshot({ path: process.env.VR_SCREENSHOT, fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   assert(
     await page.evaluate(
@@ -88,7 +110,7 @@ try {
   );
   await click("Disconnect");
   await page.getByPlaceholder("Enter API key").waitFor();
-  console.log("Dashboard source and answer workflows passed");
+  console.log("Dashboard source, answer and impact workflows passed");
 } finally {
   await browser.close();
 }

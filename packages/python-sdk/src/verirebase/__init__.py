@@ -4,6 +4,7 @@ import os
 import time
 from datetime import UTC, datetime
 from typing import Any, Literal, NotRequired, Self, TypedDict
+from urllib.parse import urlencode
 from uuid import uuid4
 
 import httpx
@@ -187,6 +188,55 @@ class RecallClient:
 
     def job(self, job_id: str) -> dict:
         return self._call(f"jobs/{job_id}")
+
+    def impacts(
+        self,
+        *,
+        change_event_id: str | None = None,
+        job_id: str | None = None,
+        source_id: str | None = None,
+        answer_id: str | None = None,
+        verdict: str | None = None,
+        cursor: str | None = None,
+        limit: int = 25,
+    ) -> dict:
+        params = {
+            "change_event_id": change_event_id,
+            "job_id": job_id,
+            "source_id": source_id,
+            "answer_id": answer_id,
+            "verdict": verdict,
+            "cursor": cursor,
+            "limit": limit,
+        }
+        return self._call(
+            "impacts?" + urlencode({k: v for k, v in params.items() if v is not None})
+        )
+
+    def impact(self, impact_id: str) -> dict:
+        return self._call(f"impacts/{impact_id}")
+
+    def reanalyze(
+        self, change_event_id: str, *, idempotency_key: str | None = None
+    ) -> dict:
+        return self._call(
+            "analysis/jobs", {"change_event_id": change_event_id}, idempotency_key
+        )
+
+    def withdraw_source(
+        self,
+        source_id: str,
+        expected_previous_version_id: str,
+        *,
+        idempotency_key: str | None = None,
+    ) -> Source:
+        return Source.model_validate(
+            self._call(
+                f"sources/{source_id}/withdraw",
+                {"expected_previous_version_id": expected_previous_version_id},
+                idempotency_key,
+            )
+        )
 
     def wait(self, job_id: str, timeout: float = 60) -> dict:
         end = time.monotonic() + timeout
